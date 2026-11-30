@@ -141,6 +141,7 @@ ko:{
  'jubo.archive':'지난 주보 모두 보기',
  'jubo.zoom':'클릭하면 크게 보기 ⤢',
  'jubo.wait':'주보 미리보기를 준비하고 있습니다',
+ 'jubo.open':'주보 PDF 열어 보기 ↗',
  'jubo.suffix':'주보',
  'cal.dow':'일요일,월요일,화요일,수요일,목요일,금요일,토요일',
  'cal.mon':'1월,2월,3월,4월,5월,6월,7월,8월,9월,10월,11월,12월',
@@ -354,6 +355,7 @@ zh:{
  'jubo.archive':'查看往期周报',
  'jubo.zoom':'点击可放大 ⤢',
  'jubo.wait':'正在准备周报预览',
+ 'jubo.open':'打开周报 PDF ↗',
  'jubo.suffix':'周报',
  'cal.dow':'星期日,星期一,星期二,星期三,星期四,星期五,星期六',
  'cal.mon':'1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月',
@@ -567,6 +569,7 @@ en:{
  'jubo.archive':'See past bulletins',
  'jubo.zoom':'Click to enlarge ⤢',
  'jubo.wait':'Preparing the bulletin preview',
+ 'jubo.open':'Open the bulletin PDF ↗',
  'jubo.suffix':'Bulletin',
  'cal.dow':'Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday',
  'cal.mon':'January,February,March,April,May,June,July,August,September,October,November,December',
@@ -1752,7 +1755,10 @@ mod('news', function(){
     function panels(){ return root.querySelectorAll('.nb-panel'); }
     function n(){ return tabs().length; }
     function prog(){ return cur >= 0 && tabs()[cur] ? tabs()[cur].querySelector('.nb-prog') : null; }
-    function setProg(p){ var el = prog(); if(el) el.style.transform = 'scaleX(' + p + ')'; }
+    function setProg(p){
+      var el = prog(); if(el) el.style.transform = 'scaleX(' + p + ')';
+      if(playBtn) playBtn.style.setProperty('--nb-p', p);   /* 멈춤 단추 둘레의 고리가 다음 소식까지 남은 시간을 보여 줍니다 */
+    }
     function readTime(i){
       var p = panels()[i]; var len = p ? (p.textContent || '').length : 40;
       return Math.max(6000, Math.min(12000, 2600 + len * 65));   /* 글이 길수록 조금 더 오래 */
@@ -1964,7 +1970,7 @@ mod('news', function(){
     if(window.IntersectionObserver){
       var io = new IntersectionObserver(function(en){
         if(en[0].isIntersecting){ io.disconnect(); loadThumb(url); }
-      }, {rootMargin:'400px'});
+      }, {rootMargin:'900px'});
       io.observe(wrap);
     }else{ loadThumb(url); }
   }
@@ -1972,7 +1978,12 @@ mod('news', function(){
     var wrap = document.getElementById('juboThumb');
     var wait = document.getElementById('thumbWait');
     var zoom = wrap.querySelector('.zoom');
-    function giveUp(){ wrap.hidden = true; syncHeight(); }
+    /* 미리보기를 그리지 못하면(느린 망, 차단 등) 빈칸으로 두지 않고 'PDF 열기' 안내로 바꿉니다 */
+    function giveUp(){
+      wrap.classList.add('fail');
+      if(wait){ wait.setAttribute('data-i18n', 'jubo.open'); wait.textContent = t('jubo.open'); }
+      syncHeight();
+    }
     var s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.min.js';
     /* 보안: 받아 온 파일이 원본과 한 글자라도 다르면 실행하지 않습니다 (변조 방지) */
