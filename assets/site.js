@@ -919,6 +919,21 @@ mod('drawer', function(){
 /* ═══ 5. 오른쪽 아래 (위로 가기 · 바닥글 근처에서 비켜 주기) ═══ */
 mod('dock', function(){
   var tb = document.getElementById('topBtn');
+  /* 휴대폰: 아래로 읽어 내려가는 동안에는 '처음 오셨나요?' 알약을 작은 동그라미로 접고, 위로 올리면 다시 펼칩니다.
+     (iOS 26의 탭 막대가 스크롤할 때 작아지는 방식) 본문 글자와 단추를 덜 가립니다. */
+  var dk = document.querySelector('.dock'), mq = window.matchMedia ? window.matchMedia('(max-width:700px)') : null;
+  if(dk && mq){
+    var lastY = window.pageYOffset || 0, acc = 0;
+    window.addEventListener('scroll', function(){
+      var y = window.pageYOffset || 0, d = y - lastY; lastY = y;
+      if(!mq.matches){ dk.classList.remove('fv-mini'); return; }
+      if(d === 0) return;
+      if((d > 0) !== (acc > 0)) acc = 0;
+      acc += d;
+      if(y < 160 || acc < -24) dk.classList.remove('fv-mini');
+      else if(acc > 24) dk.classList.add('fv-mini');
+    }, {passive:true});
+  }
   if(tb){
     tb.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
     var onScroll = function(){ tb.classList.toggle('on', (window.pageYOffset || 0) > 600); };
@@ -938,6 +953,13 @@ mod('dock', function(){
         dock.classList.toggle('at-quick', en[0].isIntersecting);
       });
       io2.observe(quick);
+    }
+    /* 예배 안내의 '처음 오신 분' 구역을 읽는 동안에도 같은 안내 알약은 잠시 숨깁니다 (같은 내용이 겹치지 않도록) */
+    var guide = document.getElementById('first');
+    if(guide){
+      new IntersectionObserver(function(en){
+        dock.classList.toggle('at-guide', en[0].isIntersecting);
+      }, {rootMargin:'-20% 0px -20% 0px'}).observe(guide);
     }
   }
 });
@@ -1185,11 +1207,15 @@ mod('svcNow', function(){
 mod('edge', function(){
   var hd = document.getElementById('siteHeader');
   if(!hd) return;
-  var nav = hd.querySelector('.nav'), hero = document.querySelector('.hero, .page-hero'), raf = 0;
+  var root = document.documentElement;
+  var nav = hd.querySelector('.nav'), tabs = document.querySelector('.subnav'), hero = document.querySelector('.hero, .page-hero'), raf = 0;
   function upd(){
     raf = 0;
-    var lim = nav ? nav.getBoundingClientRect().bottom : 72;
-    hd.classList.toggle('is-edge', !hero || hero.getBoundingClientRect().bottom <= lim + 6);
+    /* 하위 페이지: 머리 사진이 탭이 머무는 자리(메뉴 아래 10px)보다 위로 올라간 뒤에 켭니다 */
+    var lim = tabs ? (parseFloat(getComputedStyle(tabs).top) || 0) : (nav ? nav.getBoundingClientRect().bottom : 72);
+    var on = !hero || hero.getBoundingClientRect().bottom <= lim + 6;
+    hd.classList.toggle('is-edge', on);
+    root.classList.toggle('is-edge', on);
   }
   function ask(){ if(!raf) raf = window.requestAnimationFrame ? requestAnimationFrame(upd) : (upd(), 0); }
   window.addEventListener('scroll', ask, {passive: true});

@@ -108,6 +108,11 @@ a{color:var(--pine)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
 /* 내용 폭: 머리글(메뉴 줄)과 같은 폭이라 로고와 본문의 왼쪽 끝이 한 줄로 맞습니다 */
 .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+@supports (padding:max(0px)){
+  .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  /* 머리글 알약·'위로' 단추·메뉴 서랍도 본문 칸과 같은 선(가장자리에서 20px 또는 safe area 중 큰 값)에 맞춥니다 */
+  .site-header{padding-left:max(0px,calc(env(safe-area-inset-left,0px) - 20px));padding-right:max(0px,calc(env(safe-area-inset-right,0px) - 20px))}
+}
 .skip{
   position:absolute;left:-9999px;top:0;z-index:100;background:var(--pine);color:#fff;
   padding:12px 20px;border-radius:0 0 var(--r-sm) 0;font-weight:600;text-decoration:none;
@@ -130,24 +135,35 @@ main:focus{outline:none}
   box-shadow:var(--lg-rim-tint),var(--lg-edge-tint),var(--lg-lift-tint);
   transition:background-color var(--dur-3) var(--ease),box-shadow var(--dur-3) var(--ease);
 }
-/* 스크롤 가장자리 효과: 본문이 떠 있는 메뉴 밑으로 지나갈 때, 화면 맨 위 가장자리를 부드럽게 흐리게 해서
+/* 스크롤 가장자리 효과: 본문이 떠 있는 메뉴 밑으로 지나갈 때, 화면 맨 위 가장자리에서 본문이 흰 바탕으로 부드럽게 녹아들게 해서
    메뉴 글자가 본문 글자와 겹쳐 보이지 않게 합니다 (애플 iOS·macOS의 scroll edge effect, 삼성 One UI 8.5의 가장자리 흐림).
+   이 층은 본문 바로 위, 떠 있는 메뉴 알약과 하위 페이지 탭 '아래'에 놓입니다 (탭이 흐려지지 않도록).
+   하위 페이지에서는 탭 높이까지 덮어, 탭 양옆으로 본문 글자가 비쳐 보이지 않게 합니다.
    첫 화면 사진 위에서는 쓰지 않고, 사진이 위로 다 지나간 뒤(is-edge)에만 나타납니다. */
-.site-header::before{
-  content:'';position:absolute;left:0;right:0;top:0;height:calc(var(--cap-top) + var(--cap-h) + 26px);
+body::before{
+  content:'';position:fixed;left:0;right:0;top:0;z-index:39;
+  height:calc(var(--cap-top) + var(--cap-h) + 26px);
   pointer-events:none;opacity:0;transition:opacity .35s var(--ease);
-  background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.6) 52%,rgba(255,255,255,0) 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.7) 52%,rgba(255,255,255,0) 100%);
 }
-body:has(.subnav) .site-header::before{height:calc(var(--hh) + var(--tabs-h) + 30px)}
+body:has(.subnav)::before{
+  height:calc(var(--hh) + 10px + var(--tabs-h) + 26px);
+  background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,.6) 82%,rgba(255,255,255,0) 100%);
+}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) and ((-webkit-mask-image:linear-gradient(#000,#000)) or (mask-image:linear-gradient(#000,#000))){
-  .site-header::before{
-    background:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.34) 55%,rgba(255,255,255,0) 100%);
-    -webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);
+  body::before{
+    background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.78) 28%,rgba(255,255,255,.4) 62%,rgba(255,255,255,0) 100%);
+    -webkit-backdrop-filter:blur(8px) saturate(150%);backdrop-filter:blur(8px) saturate(150%);
     -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 42%,transparent 100%);
     mask-image:linear-gradient(180deg,#000 0%,#000 42%,transparent 100%);
   }
+  body:has(.subnav)::before{
+    background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.86) 62%,rgba(255,255,255,.55) 84%,rgba(255,255,255,0) 100%);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%);
+  }
 }
-.site-header.is-edge::before{opacity:1}
+html.is-edge body::before{opacity:1}
 /* 유리 표면의 빛: 위쪽이 살짝 밝고, 마우스를 따라 은은한 빛이 움직입니다(--lx, --ly 는 자바스크립트가 정합니다) */
 .site-header .nav::before{
   content:'';position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;z-index:-1;pointer-events:none;
@@ -294,8 +310,8 @@ html.js .site-header:not(.is-solid):not(.is-mega):not(.is-menu) button:focus-vis
 
 /* ── 좁은 화면의 메뉴: 알약 바로 아래에서 펼쳐지는 유리 판 ── */
 .mobile-menu{
-  position:fixed;z-index:59;top:calc(var(--hh) + 8px);right:20px;left:auto;bottom:auto;
-  width:min(400px,calc(100% - 40px));max-height:calc(100vh - var(--hh) - 24px);
+  position:fixed;z-index:59;top:calc(var(--hh) + 8px);right:max(20px,env(safe-area-inset-right,0px));left:auto;bottom:auto;
+  width:min(400px,calc(100% - max(20px,env(safe-area-inset-left,0px)) - max(20px,env(safe-area-inset-right,0px))));max-height:calc(100vh - var(--hh) - 24px);
   background:rgba(255,255,255,.98);border-radius:28px;
   margin:0;padding:10px 18px 18px;
   overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
@@ -1337,10 +1353,12 @@ html[lang="en"] .news .news-arch details[open]>summary::after{content:"Close ⌄
    넓은 화면: 위 줄은 [교회 이름 / 한 줄 소개] [예배·기도회·주소·이메일 두 줄],
    아래 줄은 [저작권] [메뉴] [채널 단추] 로 놓여 높이가 낮습니다. */
 /* 바닥글은 본문의 연한 초록 구역보다 한 단계 짙은 바탕: 마지막 구역이 초록이어도 페이지의 바닥이 또렷합니다 */
-footer{background:#EDF4F0;border-top:1px solid #DCE6E0;padding:34px 0 18px;color:var(--gray);font-size:var(--t-2)}
-/* 오른쪽 아래 '위로' 단추가 바닥글 마지막 줄(채널 단추)을 덮지 않도록,
-   단추와 본문 칸이 겹치는 화면 폭에서는 바닥글 아래에 단추 높이만큼 자리를 둡니다 */
-@media (max-width:1380px){ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))} }
+footer{background:#EDF4F0;border-top:1px solid #DCE6E0;padding:34px 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--gray);font-size:var(--t-2)}
+/* 바닥글 마지막 줄과 오른쪽 아래 '위로' 단추:
+   페이지 끝까지 내리면 '위로' 단추가 마지막 줄(저작권 · 채널 단추)과 같은 높이에 나란히 놓이도록 맞췄습니다.
+   그래서 단추 자리를 위해 바닥글 아래를 비워 둘 필요가 없습니다 (이전에는 휴대폰에서 아래에 빈칸이 생겼습니다).
+   단추가 본문 칸과 겹치는 화면 폭에서만, 마지막 줄 오른쪽 끝에 단추 자리(44px + 간격 16px)를 비워 둡니다.
+   아이폰처럼 화면 아래에 홈 막대가 있는 기기에서는 그 높이(safe area)만큼 함께 띄웁니다. */
 .f-top{
   display:grid;grid-template-columns:minmax(0,1fr) auto;
   grid-template-areas:"brand info" "tag info";
@@ -1370,6 +1388,7 @@ footer{background:#EDF4F0;border-top:1px solid #DCE6E0;padding:34px 0 18px;color
 .f-bot{
   margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:var(--t-1);color:var(--gray);
   display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;
+  padding-right:clamp(0px,calc((1280px - 100vw) / 2 + 60px),60px);
 }
 .f-nav{list-style:none;display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
 .f-nav a{color:var(--gray);text-decoration:none;font-size:var(--t-1);font-weight:600}
@@ -1382,11 +1401,11 @@ footer{background:#EDF4F0;border-top:1px solid #DCE6E0;padding:34px 0 18px;color
 
 /* ── 오른쪽 아래 고정 영역 (안내 위젯 + 위로가기) ── */
 .dock{
-  position:fixed;right:18px;bottom:18px;z-index:56;
+  position:fixed;right:20px;bottom:18px;z-index:56;
   display:flex;flex-direction:column;align-items:flex-end;gap:12px;
   transition:opacity var(--dur-2) var(--ease);
 }
-.dock{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.dock{right:max(20px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 /* 고정 영역의 빈 자리(숨은 알약이 있던 자리 포함)는 아래 내용을 누를 수 있게 비워 둡니다.
    (이전에는 바닥글 끝에서 메일·지도 단추가 이 빈 자리에 가려 눌리지 않는 경우가 있었습니다) */
 .dock{pointer-events:none}
@@ -1396,13 +1415,16 @@ body.scroll-lock .dock .fv-pill,body.scroll-lock .dock .fv-card,body.scroll-lock
 #fvBox{transition:opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),visibility 0s}
 .dock.at-foot #fvBox{opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;
   transition:opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),visibility 0s var(--dur-2)}
-/* 첫 화면에는 이미 '처음 오셨나요?' 단추가 있으므로, 첫 화면이 보이는 동안 오른쪽 아래 알약은 잠시 숨깁니다 */
-.dock.at-quick .fv-pill{opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;
+/* 첫 화면에는 이미 '처음 오셨나요?' 단추가 있으므로, 첫 화면이 보이는 동안 오른쪽 아래 알약은 잠시 숨깁니다
+   (예배 안내의 '처음 오신 분' 구역을 읽는 동안도 같습니다) */
+.dock.at-quick .fv-pill,.dock.at-guide .fv-pill{opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;
   transition:opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),visibility 0s var(--dur-2)}
 .top-btn{
-  width:44px;height:44px;border-radius:50%;border:none;background:var(--ink);color:#fff;
-  cursor:pointer;font-size:var(--t-5);line-height:1;font-family:inherit;box-shadow:var(--sh-2);display:none;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--pine);
+  cursor:pointer;font-size:var(--t-5);font-weight:600;line-height:1;font-family:inherit;box-shadow:var(--sh-2);display:none;
+  transition:background var(--dur-1) var(--ease),color var(--dur-1) var(--ease);
 }
+.top-btn:hover{background:var(--pine);color:#fff}
 .top-btn.on{display:block;opacity:.92;animation:pop .3s ease both}
 .top-btn:hover{opacity:1}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:.92;transform:none}}
@@ -1424,10 +1446,11 @@ body.scroll-lock .dock .fv-pill,body.scroll-lock .dock .fv-card,body.scroll-lock
   }
   .fv-pill:hover{background:rgba(243,248,245,.9)}
   .top-btn{
-    background:rgba(30,38,34,.62);
-    -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
-    box-shadow:inset 1px 1px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.14),0 0 0 .5px rgba(0,0,0,.2),0 10px 24px -10px rgba(0,0,0,.45);
+    background:var(--lg-tint);border-color:transparent;
+    -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+    box-shadow:var(--lg-rim-tint),var(--lg-edge-tint),0 12px 30px -12px rgba(10,20,15,.38);
   }
+  .top-btn:hover{background:var(--pine);color:#fff}
 }
 .fv-card{
   position:relative;width:min(82vw,286px);background:#fff;border:1px solid var(--line);
@@ -1510,12 +1533,13 @@ body.scroll-lock .dock .fv-pill,body.scroll-lock .dock .fv-card,body.scroll-lock
   .visit-band{grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:24px;padding:10px 10px 10px 30px}
   .page-hero{min-height:256px}
   .page-hero-inner{padding-top:92px;padding-bottom:calc(var(--tabs-h) / 2 + 22px)}
-  footer{padding-top:28px}   /* 아래 여백은 '위로' 단추 자리(84px)를 그대로 둡니다 */
+  /* 마지막 줄의 가운데가 '위로' 단추의 가운데(아래에서 18px + 22px)와 같은 높이에 오도록: 아래 여백 18px + 줄 높이 44px */
+  footer{padding-top:28px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
   .f-top{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "tag" "info";row-gap:12px}
   .f-brand img{height:31px}
   .f-tag{max-width:none}
   .f-info{grid-template-columns:auto auto;column-gap:28px;justify-content:start;margin-top:2px}
-  .f-bot{margin-top:16px;padding-top:12px;padding-right:64px;flex-wrap:nowrap;justify-content:space-between}
+  .f-bot{margin-top:16px;padding-top:12px;padding-right:60px;min-height:56px;flex-wrap:nowrap;justify-content:space-between}
   .f-nav{display:none}
   .steps{grid-template-columns:1fr 1fr;gap:12px}
   .vstep{padding:20px 16px}
@@ -1621,8 +1645,14 @@ body.scroll-lock .dock .fv-pill,body.scroll-lock .dock .fv-card,body.scroll-lock
   .news,.jubo-body,.week-news{padding-left:20px;padding-right:20px}
   .jubo-foot{padding-left:20px;padding-right:20px}
   .v-card{padding:20px 16px}
-  .dock{right:14px;bottom:14px}
-  .fv-pill{font-size:var(--t-1);padding:8px 16px 8px 12px}
+  .fv-pill{font-size:var(--t-1);padding:8px 16px 8px 12px;
+    transition:padding .34s var(--ease),gap .34s var(--ease),background var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
+  /* 아래로 읽는 동안: 글자를 접어 물음표 동그라미만 (위로 올리면 다시 펼침) */
+  .fv-pill span{display:inline-block;max-width:14em;overflow:hidden;white-space:nowrap;vertical-align:middle;transition:max-width .34s var(--ease),opacity .22s var(--ease)}
+  .dock.fv-mini .fv-pill{gap:0;padding:8px}
+  .dock.fv-mini .fv-pill span{max-width:0;opacity:0}
+  #fvBox{transition:opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),margin .34s var(--ease),visibility 0s}
+  .dock.fv-mini #fvBox{margin-right:4px}   /* 접힌 동그라미(36px)는 아래 '위로' 단추(44px)와 가운데를 맞춥니다 */
   .w-list li{flex-direction:column;gap:2px;padding:14px 2px}
   .w-list span{text-align:left}
   .facts b{flex-basis:72px}
@@ -1643,6 +1673,10 @@ body.scroll-lock .dock .fv-pill,body.scroll-lock .dock .fv-card,body.scroll-lock
   .hero-dots button.on{width:36px}
   .hero-dots button.on::before,.hero-dots button.on::after{width:24px}
   .hero-dots button.on::after{left:6px}
+  /* 휴대폰 바닥글 마지막 부분: 저작권 줄 → 채널 단추 줄 (한국어·중국어·영어 모두 같은 모양).
+     페이지 끝까지 내리면 오른쪽 아래 '위로' 단추가 채널 단추 줄 오른쪽 끝에 나란히 놓입니다 */
+  .f-bot{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;min-height:0;padding-right:0}
+  .f-sns{min-height:44px;align-items:center}
   /* 휴대폰 바닥글: 연락처는 두 칸, 이름표 아래에 내용 */
   .f-info{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;row-gap:10px}
   .f-info li{flex-direction:column;gap:1px}
@@ -1680,6 +1714,7 @@ body.scroll-lock .dock .fv-pill,body.scroll-lock .dock .fv-card,body.scroll-lock
   .mobile-menu,.m-list>li{transition-duration:.01s;transition-delay:0s}
   .modal-back,.modal-box{transition-duration:.01s}
   .fv-card,.fv-pill,.top-btn.on{animation:none}
+  .fv-pill,.fv-pill span{transition-duration:.01s}
   html{scroll-behavior:auto}
   .q-item,.q-go{transition:none}
   .q-item:hover{transform:none}
@@ -1699,7 +1734,9 @@ body.scroll-lock .dock .fv-pill,body.scroll-lock .dock .fv-card,body.scroll-lock
   .hero-ctrl{background:rgba(15,24,21,.78)}
   .hero .btn-ghost{background:rgba(15,24,21,.5)}
   .fv-pill{background:#fff}
-  .top-btn{background:var(--ink)}
+  .top-btn{background:#fff}
+  body::before{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;-webkit-mask-image:none !important;mask-image:none !important;
+    background:linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 60%,rgba(255,255,255,0) 100%) !important}
 }
 @media (prefers-contrast:more){
   .q-item,.q-item:hover{background:rgba(0,0,0,.86);box-shadow:0 0 0 2px #fff}
@@ -1718,8 +1755,8 @@ body.scroll-lock .dock .fv-pill,body.scroll-lock .dock .fv-card,body.scroll-lock
    휴대폰·태블릿에서는 작은 단추도 누를 수 있는 자리를 44px 이상으로 넓힙니다.
    눈에 보이는 크기는 그대로이고, 보이지 않는 테두리만 넓어집니다 (애플 HIG 44pt, WCAG 2.2 기준). */
 @media (pointer:coarse){
-  .lang-seg button,.hc-play,.f-sns a,.nb-btn,.copy-btn,.crumbs a,.subnav a,.carousel .c-dots button,.more-btn,.last-week summary,.v-card .val a,.f-info a,.more-link{position:relative}
-  .lang-seg button::after,.hc-play::after,.c-btn::after,.f-sns a::after,.vbm-osm::after,.nb-btn::after,.copy-btn::after{
+  .lang-seg button,.hc-play,.f-sns a,.nb-btn,.copy-btn,.crumbs a,.subnav a,.carousel .c-dots button,.more-btn,.last-week summary,.v-card .val a,.f-info a,.more-link,.fv-pill{position:relative}
+  .lang-seg button::after,.hc-play::after,.c-btn::after,.f-sns a::after,.vbm-osm::after,.nb-btn::after,.copy-btn::after,.fv-pill::after{
     content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);
   }
   .lang-seg button::after{width:100%}            /* 옆 단추와 겹치지 않도록 위아래로만 */
