@@ -13,18 +13,21 @@
 <link rel="shortcut icon" href="https://iscskku.co.kr/favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="https://iscskku.co.kr/assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://iscskku.co.kr/assets/favicon.png">
-<link rel="preload" as="font" type="font/woff2" href="/assets/2027/fonts/core.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/2027/site.css?v=20261229">
-<script src="/assets/2027/site.js?v=20261229" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="/assets/site/fonts/core.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site/site.css?v=20261229c">
+<script src="/assets/site/site.js?v=20261229c" defer></script>
 </head>
 
 <body data-page="nf">
 
 <a class="skip" href="#main">본문 바로가기</a>
 
+<!-- ═══ 메뉴바: 로고, 메뉴 다섯 칸, 언어, 새가족 등록이 한 막대 안에 있습니다 ═══ -->
 <header class="hd at-top" id="hd">
-  <div class="hd-l">
+  <div class="bar">
     <a class="brand" href="/"><img src="/assets/logo1.png" alt="ISC SKKU Seoul 홈" width="245" height="120"><span aria-hidden="true"><b>ISC SKKU Seoul</b><span data-i18n="brand.sub">성균관대 유학생교회</span></span></a>
+    <div class="mega" aria-hidden="true"></div>
+    <p class="mega-l" aria-hidden="true"><b><span data-i18n="w1.t">주일예배</span></b><span data-i18n="now.every">매주 일요일 오후&nbsp;3:00</span><br><span data-i18n="place">서울 종로구 명륜길 22, 2층</span></p>
     <nav class="gnb" id="gnb" aria-label="주 메뉴">
       <ul class="gnb-list">
         <li class="gnb-item" data-sec="about"><a class="gnb-top" href="/about.html" data-i18n="nav.about">교회 소개</a>
@@ -39,17 +42,16 @@
           <ul class="gnb-sub"><li><a href="/visit.html#map" data-i18n="sub.map">찾아오시는 길</a></li><li><a href="/visit.html#contact" data-i18n="sub.contact">연락처</a></li><li><a href="/visit.html#offering" data-i18n="sub.offering">온라인 헌금</a></li></ul></li>
       </ul>
     </nav>
+    <div class="util">
+      <div class="lang" role="group" aria-label="Language / 语言 / 언어"><button type="button" data-lang="ko" lang="ko" aria-label="한국어"><span class="lg">한국어</span><span class="sh">한</span></button><button type="button" data-lang="zh" lang="zh-CN" aria-label="中文"><span class="lg">中文</span><span class="sh">中</span></button><button type="button" data-lang="en" lang="en" aria-label="EN"><span class="lg">EN</span><span class="sh">EN</span></button></div>
+      <!-- ▶ 새가족 등록 구글 폼 주소 -->
+      <a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="nav.register">새가족 등록</a>
+      <a class="mbtn" id="mbtn" href="#ft" role="button" aria-label="메뉴" data-i18n-label="menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></a>
+    </div>
   </div>
-  <div class="hd-r">
-    <div class="lang" role="group" aria-label="Language / 语言 / 언어"><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">EN</button></div>
-    <!-- ▶ 새가족 등록 구글 폼 주소 -->
-    <a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="nav.register">새가족 등록</a>
-    <a class="mbtn" id="mbtn" href="#ft" role="button" aria-label="메뉴" data-i18n-label="menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></a>
-  </div>
-  <div class="mega-bg" aria-hidden="true"></div>
 </header>
 <script>
-/* 맨 위에서는 빛줄기가 화면 끝까지 닿도록 머리글 바탕을 비우고, 조금이라도 내리면 흰 머리글로 */
+/* 맨 위에서는 테두리가 있는 막대로, 조금이라도 내리면 화면 위에 붙은 메뉴바로 */
 (function(){var h=document.getElementById('hd'),b=document.body;function f(){if(b.classList.contains('lock'))return;h.classList.toggle('at-top',(window.pageYOffset||0)<9);}f();window.addEventListener('scroll',f,{passive:true});})();
 </script>
 
@@ -67,30 +69,32 @@
 
 <main id="main" tabindex="-1">
 
-<div class="sub" style="--Bp:17vw">
-  <div class="beam" aria-hidden="true"><picture class="sun"><source media="(max-width:899px)" srcset="/assets/2027/sun-m.jpg"><img src="/assets/2027/sun.jpg" alt="" width="540" height="860"></picture><picture class="sea"><source media="(max-width:899px)" srcset="/assets/2027/sea-m.jpg"><img src="/assets/2027/sea.jpg" alt="" width="600" height="1128"></picture></div>
-  <div class="band" aria-hidden="true"><picture><source media="(max-width:899px)" srcset="/assets/2027/p-ministry-m.jpg"><img src="/assets/2027/p-ministry.jpg" alt="" width="2560" height="436" fetchpriority="high"></picture></div>
-  <div class="ht"><h1 data-i18n="nf.title">페이지를 찾을 수 없습니다</h1><p class="lead" data-i18n="nf.msg">주소가 바뀌었거나 잘못 입력되었을 수 있습니다.</p><p class="cta"><a class="btn" href="/" data-i18n="nf.home">홈으로 가기</a></p></div>
-  <nav class="toc" aria-label="바로가기"><ul><li><a href="/about.html" data-i18n="nav.about">교회 소개</a></li><li><a href="/worship.html" data-i18n="nav.worship">예배 안내</a></li><li><a href="/ministry.html" data-i18n="nav.ministry">사역</a></li><li><a href="/news.html" data-i18n="nav.news">교회 소식</a></li><li><a href="/visit.html" data-i18n="nav.visit">오시는 길</a></li></ul></nav>
+<div class="sub">
+  <div class="sub-in">
+    <div><h1 data-i18n="nf.title">페이지를 찾을 수 없습니다</h1><p class="lead" data-i18n="nf.msg">주소가 바뀌었거나 잘못 입력되었을 수 있습니다.</p><p class="cta"><a class="btn" href="/" data-i18n="nf.home">홈으로 가기</a></p></div>
+    <div class="ph" aria-hidden="true"><img src="/assets/site/p-ministry.jpg?v=20261229c" alt="" width="1280" height="540"></div>
+  </div>
+  <nav class="tabs to" aria-label="바로가기"><ul><li><a href="/about.html" data-i18n="nav.about">교회 소개</a></li><li><a href="/worship.html" data-i18n="nav.worship">예배 안내</a></li><li><a href="/ministry.html" data-i18n="nav.ministry">사역</a></li><li><a href="/news.html" data-i18n="nav.news">교회 소식</a></li><li><a href="/visit.html" data-i18n="nav.visit">오시는 길</a></li></ul></nav>
 </div>
+<div class="sec"></div>
 
 </main>
 
 <footer class="ft" id="ft">
   <div class="ft-in">
-    <div class="ft-b"><img src="/assets/logo-white.png" alt="" width="245" height="120" loading="lazy"><p><b>ISC SKKU Seoul</b><span data-i18n="foot.since">성균관대 유학생교회 · Since 2020</span></p></div>
+    <div class="ft-b"><img src="/assets/logo1.png" alt="" width="245" height="120" loading="lazy"><p><b>ISC SKKU Seoul</b><span data-i18n="foot.since">성균관대 유학생교회 · Since 2020</span></p></div>
     <dl class="ft-i">
       <div><dt data-i18n="dl.service">주일예배</dt><dd data-i18n="now.every">매주 일요일 오후&nbsp;3:00</dd></div>
       <div><dt data-i18n="foot.prayer">기도회</dt><dd><span data-i18n="foot.prayerVal">수요일 저녁 6:00</span> <span class="soft" data-bpm="short" hidden></span></dd></div>
       <div><dt data-i18n="visit.addr">주소</dt><dd data-i18n="place">서울 종로구 명륜길 22, 2층</dd></div>
       <div><dt data-i18n="visit.email">이메일</dt><dd><a href="mailto:iscskku.seoul@gmail.com">iscskku.seoul@gmail.com</a></dd></div>
     </dl>
-    <div class="ft-n">
+    <div class="ft-m">
       <ul><li><a href="/about.html" data-i18n="nav.about">교회 소개</a></li><li><a href="/worship.html" data-i18n="nav.worship">예배 안내</a></li><li><a href="/ministry.html" data-i18n="nav.ministry">사역</a></li><li><a href="/news.html" data-i18n="nav.news">교회 소식</a></li><li><a href="/visit.html" data-i18n="nav.visit">오시는 길</a></li></ul>
       <!-- ▶ 연관 채널 표시: 네이버 검색이 이 사이트와 유튜브·네이버 지도를 같은 교회로 알아보게 합니다 -->
-      <div class="ft-c"><ul itemscope itemtype="https://schema.org/Organization"><li hidden><meta itemprop="name" content="ISC SKKU Seoul"><link itemprop="url" href="https://iscskku.co.kr/"></li><li><a itemprop="sameAs" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube</a></li><li><a itemprop="sameAs" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span data-i18n="map.naver">네이버 지도</span></a></li></ul>
-      <span>© 2020 ISC SKKU Seoul</span></div>
+      <ul itemscope itemtype="https://schema.org/Organization"><li hidden><meta itemprop="name" content="ISC SKKU Seoul"><link itemprop="url" href="https://iscskku.co.kr/"></li><li><a itemprop="sameAs" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube</a></li><li><a itemprop="sameAs" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span data-i18n="map.naver">네이버 지도</span></a></li></ul>
     </div>
+    <p class="ft-n">© 2020 ISC SKKU Seoul</p>
   </div>
 </footer>
 

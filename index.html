@@ -6,10 +6,10 @@
 <script>
 /* 화면을 그리기 전에: 저장된 언어가 한국어가 아니면 번역이 끝날 때까지 잠깐 가려 둡니다. (늦어도 1.5초 뒤에는 그대로 보여 줍니다) */
 (function(d){d.className='js';try{var l=localStorage.getItem('isc-lang');if(!l){l=(navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'ko';}if(l!=='ko'){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait');},1500);}}catch(e){}setTimeout(function(){if(!window.__isc){d.classList.add('js-fail');}},5000);})(document.documentElement);
-/* 처음 여신 분께는 우리 식구들의 사진을 먼저 보여 드리고, 종이가 위아래로 닫히며 빛이 내려와 십자가가 됩니다. (한 번 열어 둔 동안 한 번만, 길어도 3초 안에 끝납니다) */
+/* 처음 여신 분께는 맞붙어 있던 네 장의 사진이 벌어지며 그 사이로 흰 십자가가 드러납니다. (한 번 열어 둔 동안 한 번만, 길어도 3초 안에 끝납니다) */
 (function(d){try{if(sessionStorage.getItem('isc-fold')||location.hash||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;sessionStorage.setItem('isc-fold','1');}catch(e){return;}
-d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remove('fold','go');}function go(){if(went)return;went=1;d.classList.add('go');setTimeout(end,1900);}
-(function look(){if(went)return;var i=document.querySelector('.sl.on img'),n=Date.now()-t0;if((i&&i.complete&&i.naturalWidth&&!d.classList.contains('i18n-wait')&&n>250)||n>800){setTimeout(go,i&&i.complete&&i.naturalWidth?560:0);return;}setTimeout(look,60);})();setTimeout(end,3600);})(document.documentElement);
+d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remove('fold','parted');}function go(){if(went)return;went=1;d.classList.add('parted');setTimeout(end,2100);}
+(function look(){if(went)return;var i=document.querySelector('.pane.we img'),n=Date.now()-t0,ok=i&&i.complete&&i.naturalWidth;if((ok&&!d.classList.contains('i18n-wait')&&n>250)||n>900){setTimeout(go,ok?280:0);return;}setTimeout(look,60);})();setTimeout(end,3600);})(document.documentElement);
 </script>
 <style>html.i18n-wait body{visibility:hidden}</style>
 <script>
@@ -20,7 +20,7 @@ d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remo
      ISC SKKU Seoul 교회 홈페이지 · 홈 (2027년판)
      ▶ 매주 바꾸실 것은 news.txt 와 jubo 폴더의 PDF 두 가지뿐입니다.
      ▶ 해마다 바뀌는 교회 비전(표어)은 vision.txt 한 파일만 바꾸시면 됩니다.
-     ▶ 디자인, 동작, 사진, 글꼴은 모두 assets/2027 폴더 안에 있습니다.
+     ▶ 디자인, 동작, 사진, 글꼴은 모두 assets/site 폴더 안에 있습니다.
      ═══════════════════════════════════════════════════════════════ -->
 <title>ISC SKKU Seoul | 성균관대 유학생교회 (国际学生教会)</title>
 <meta name="description" content="중국인 유학생과 한국어·중국어로 함께 예배하는 성균관대 유학생교회입니다. 주일예배 매주 일요일 오후 3시, 서울 종로구 명륜길 22.">
@@ -42,7 +42,7 @@ d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remo
 <meta property="og:title" content="ISC SKKU Seoul | 성균관대 유학생교회">
 <meta property="og:description" content="중국인 유학생과 한국어·중국어로 함께 예배하는 성균관대 유학생교회입니다. 주일예배 매주 일요일 오후 3시, 서울 종로구 명륜길 22.">
 <meta property="og:url" content="https://iscskku.co.kr/">
-<meta property="og:image" content="https://iscskku.co.kr/assets/2027/share.jpg">
+<meta property="og:image" content="https://iscskku.co.kr/assets/site/share3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="ISC SKKU Seoul 성균관대 유학생교회 · 매주 일요일 오후 3시">
@@ -52,7 +52,7 @@ d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remo
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ISC SKKU Seoul | 성균관대 유학생교회">
 <meta name="twitter:description" content="중국인 유학생과 한국어·중국어로 함께 예배하는 성균관대 유학생교회입니다. 주일예배 매주 일요일 오후 3시, 서울 종로구 명륜길 22.">
-<meta name="twitter:image" content="https://iscskku.co.kr/assets/2027/share.jpg">
+<meta name="twitter:image" content="https://iscskku.co.kr/assets/site/share3.jpg">
 
 <meta name="theme-color" content="#FFFFFF">
 <meta name="format-detection" content="telephone=no">
@@ -62,11 +62,11 @@ d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remo
 <meta name="apple-mobile-web-app-title" content="ISC SKKU">
 
 <!-- 첫 화면에 꼭 필요한 글꼴과 사진을 먼저 받습니다 (모두 이 홈페이지 안의 파일입니다) -->
-<link rel="preload" as="font" type="font/woff2" href="assets/2027/fonts/core.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/2027/hero1.jpg" media="(min-width:900px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/2027/hero1-m.jpg" media="(max-width:899px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/2027/site.css?v=20261229">
-<script src="assets/2027/site.js?v=20261229" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="assets/site/fonts/core.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/site/hero1.jpg?v=20261229c" media="(min-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/site/hero1-m.jpg?v=20261229c" media="(max-width:699px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/site/site.css?v=20261229c">
+<script src="assets/site/site.js?v=20261229c" defer></script>
 
 <!-- ═══ 검색엔진에게 교회 정보를 알려주는 부분 ═══
      ▶ 매주 반복되는 예배는 openingHoursSpecification(정기 시간)으로 적습니다. 시간이나 주소가 바뀌면 아래 값만 고치시면 됩니다. -->
@@ -88,7 +88,7 @@ d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remo
   "description": "성균관대학교 외국인 유학생, 특히 중국인 유학생에게 복음을 전하는 유학생 선교 공동체입니다. 주일예배는 매주 일요일 오후 3시에 드립니다.",
   "url": "https://iscskku.co.kr/",
   "logo": "https://iscskku.co.kr/assets/logo3.png",
-  "image": "https://iscskku.co.kr/assets/2027/share.jpg",
+  "image": "https://iscskku.co.kr/assets/site/share3.jpg",
   "foundingDate": "2020-03-15",
   "email": "iscskku.seoul@gmail.com",
   "hasMap": [
@@ -153,9 +153,12 @@ d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remo
 
 <a class="skip" href="#main">본문 바로가기</a>
 
+<!-- ═══ 메뉴바: 로고, 메뉴 다섯 칸, 언어, 새가족 등록이 한 막대 안에 있습니다 ═══ -->
 <header class="hd at-top" id="hd">
-  <div class="hd-l">
+  <div class="bar">
     <a class="brand" href="./"><img src="assets/logo1.png" alt="ISC SKKU Seoul 홈" width="245" height="120"><span aria-hidden="true"><b>ISC SKKU Seoul</b><span data-i18n="brand.sub">성균관대 유학생교회</span></span></a>
+    <div class="mega" aria-hidden="true"></div>
+    <p class="mega-l" aria-hidden="true"><b><span data-i18n="w1.t">주일예배</span></b><span data-i18n="now.every">매주 일요일 오후&nbsp;3:00</span><br><span data-i18n="place">서울 종로구 명륜길 22, 2층</span></p>
     <nav class="gnb" id="gnb" aria-label="주 메뉴">
       <ul class="gnb-list">
         <li class="gnb-item" data-sec="about"><a class="gnb-top" href="about.html" data-i18n="nav.about">교회 소개</a>
@@ -170,17 +173,16 @@ d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remo
           <ul class="gnb-sub"><li><a href="visit.html#map" data-i18n="sub.map">찾아오시는 길</a></li><li><a href="visit.html#contact" data-i18n="sub.contact">연락처</a></li><li><a href="visit.html#offering" data-i18n="sub.offering">온라인 헌금</a></li></ul></li>
       </ul>
     </nav>
+    <div class="util">
+      <div class="lang" role="group" aria-label="Language / 语言 / 언어"><button type="button" data-lang="ko" lang="ko" aria-label="한국어"><span class="lg">한국어</span><span class="sh">한</span></button><button type="button" data-lang="zh" lang="zh-CN" aria-label="中文"><span class="lg">中文</span><span class="sh">中</span></button><button type="button" data-lang="en" lang="en" aria-label="EN"><span class="lg">EN</span><span class="sh">EN</span></button></div>
+      <!-- ▶ 새가족 등록 구글 폼 주소 -->
+      <a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="nav.register">새가족 등록</a>
+      <a class="mbtn" id="mbtn" href="#ft" role="button" aria-label="메뉴" data-i18n-label="menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></a>
+    </div>
   </div>
-  <div class="hd-r">
-    <div class="lang" role="group" aria-label="Language / 语言 / 언어"><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">EN</button></div>
-    <!-- ▶ 새가족 등록 구글 폼 주소 -->
-    <a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="nav.register">새가족 등록</a>
-    <a class="mbtn" id="mbtn" href="#ft" role="button" aria-label="메뉴" data-i18n-label="menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></a>
-  </div>
-  <div class="mega-bg" aria-hidden="true"></div>
 </header>
 <script>
-/* 맨 위에서는 빛줄기가 화면 끝까지 닿도록 머리글 바탕을 비우고, 조금이라도 내리면 흰 머리글로 */
+/* 맨 위에서는 테두리가 있는 막대로, 조금이라도 내리면 화면 위에 붙은 메뉴바로 */
 (function(){var h=document.getElementById('hd'),b=document.body;function f(){if(b.classList.contains('lock'))return;h.classList.toggle('at-top',(window.pageYOffset||0)<9);}f();window.addEventListener('scroll',f,{passive:true});})();
 </script>
 
@@ -198,67 +200,53 @@ d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remo
 
 <main id="main" tabindex="-1">
 
-<!-- ═══ 첫 화면: 새해 아침의 빛(세로)과 우리 식구들(가로)이 만나 십자가가 됩니다 ═══
-     ▶ 가로 사진 차례를 바꾸려면 assets/2027 폴더의 hero1 ~ hero4 파일 이름을 서로 바꾸시면 됩니다. (-m 이 붙은 것은 휴대폰용입니다)
-     ▶ 세로 빛은 assets/2027 폴더의 sun(해, 사진 띠 위쪽)과 sea(빛나는 바다, 아래쪽)입니다. 띠 뒤로는 하나로 이어져 보입니다. -->
+<!-- ═══ 첫 화면: 네 장의 사진 사이에 선 흰 십자가 ═══
+     ▶ 사진은 assets/site 폴더에 있습니다. hero1 우리 교회 식구들(왼쪽 아래), hero2 어깨동무한 친구들(오른쪽 아래),
+       hero3 새해 아침의 빛(왼쪽 위), hero4 캠퍼스의 가을(오른쪽 위). -m 이 붙은 것은 휴대폰용입니다.
+     ▶ 식구들 사진을 누르면 hero1-big.jpg 가 크게 보입니다. 이 사진을 바꾸실 때는 hero1, hero1-m, hero1-big 세 파일을 함께 바꿔 주세요. -->
 <section class="hero" id="hero">
-  <div class="beam" aria-hidden="true"><picture class="sun"><source media="(max-width:899px)" srcset="assets/2027/sun-m.jpg"><img src="assets/2027/sun.jpg" alt="" width="540" height="860"></picture><picture class="sea"><source media="(max-width:899px)" srcset="assets/2027/sea-m.jpg"><img src="assets/2027/sea.jpg" alt="" width="600" height="1128"></picture></div>
-  <div class="band">
-    <div class="ph" id="heroPh">
-      <div class="sl on"><picture><source media="(max-width:899px)" srcset="assets/2027/hero1-m.jpg"><img src="assets/2027/hero1.jpg" alt="성균관대 유학생교회 식구들이 함께 모인 모습" width="2560" height="1326" fetchpriority="high"></picture></div>
-      <div class="sl" data-src="assets/2027/hero2"></div>
-      <div class="sl" data-src="assets/2027/hero3"></div>
-      <div class="sl" data-src="assets/2027/hero4"></div>
-    </div>
+  <div class="win">
+    <figure class="pane light" aria-hidden="true"><picture><source media="(max-width:699px)" srcset="assets/site/hero3-m.jpg?v=20261229c"><img src="assets/site/hero3.jpg?v=20261229c" alt="" width="1760" height="420"></picture></figure>
+    <figure class="pane campus" aria-hidden="true"><img src="assets/site/hero4.jpg?v=20261229c" alt="" width="900" height="368" loading="lazy"></figure>
+    <figure class="pane we"><button type="button" class="zoom" data-zoom="assets/site/hero1-big.jpg" aria-label="사진 크게 보기" data-i18n-label="zoom"><picture><source media="(max-width:699px)" srcset="assets/site/hero1-m.jpg?v=20261229c"><img src="assets/site/hero1.jpg?v=20261229c" alt="성균관대 유학생교회 식구들이 함께 모인 모습" width="1760" height="792" fetchpriority="high"></picture></button></figure>
+    <figure class="pane pals" aria-hidden="true"><picture><source media="(max-width:699px)" srcset="assets/site/hero2-m.jpg?v=20261229c"><img src="assets/site/hero2.jpg?v=20261229c" alt="" width="960" height="681"></picture></figure>
   </div>
-  <div class="ht">
-    <h1 data-i18n="hero.title"><em>캠퍼스에서 열방으로,</em> 유학생과 함께 걷는 교회</h1>
-    <p class="when"><span id="now"><span data-i18n="now.every">매주 일요일 오후&nbsp;3:00</span></span><small><span data-i18n="place">서울 종로구 명륜길 22, 2층</span></small></p>
-  </div>
-  <div class="hv">
+  <div class="trio">
+    <div><p class="lb" data-i18n="church">성균관대 유학생교회</p><h1 data-i18n="hero.title"><span class="tl">캠퍼스에서 열방으로</span> <span class="st">유학생과 함께 걷는 교회</span></h1><p class="dt" data-i18n="hero.d">성균관대와 여러 대학의 유학생들이 한국어와 중국어로 함께 예배합니다.</p></div>
+    <!-- ▶ 이번 주일 날짜와 특별한 예배 이름은 한국 시간과 news.txt 를 보고 저절로 바뀝니다 -->
+    <div><h2 class="lb" id="nowL">주일예배</h2><p class="tl" id="nowH">매주 일요일 오후&nbsp;3:00</p><p class="st" id="nowS">현장 예배와 Zoom 온라인 예배</p><div id="nowP"><p class="dt" data-i18n="place">서울 종로구 명륜길 22, 2층</p><p class="dt" data-i18n="qk.visitVal">혜화역에서 도보 약 10분</p></div></div>
     <!-- ▶ 교회 비전(표어)은 vision.txt 에서 읽어 옵니다. 아래 글은 그 파일을 받지 못했을 때를 위한 것입니다. -->
-    <div class="vis" data-vis><p class="lb" data-i18n="vis.label">2026년 교회 비전</p><h2 data-i18n="vis.title">그리스도와의 연합</h2><p class="st" data-i18n="vis.sub">예수님 안에, 말씀 안에 거하는 삶</p><q data-i18n="vis.verse">“너희가 내 안에 거하고 내 말이 너희 안에 거하면 무엇이든지 원하는 대로 구하라 그리하면 이루리라”</q><cite data-i18n="vis.ref">요한복음 15:7</cite></div>
-    <div class="hc" id="hc">
-      <button type="button" id="heroPause" aria-label="사진 넘김 멈추기"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8l9.5 6.2-9.5 6.2z"/></svg></button>
-      <button type="button" id="heroFull" aria-label="사진 전체 보기" data-i18n-label="hero.full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5v-5h5M14.5 4.5h5v5M19.5 14.5v5h-5M9.5 19.5h-5v-5"/></svg></button>
-      <span class="n" id="heroN">1 / 4</span>
-      <button type="button" class="nx" id="heroNext" aria-label="다음 사진" data-i18n-label="gal.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
-    </div>
+    <div data-vis><p class="lb" data-i18n="vis.label">2026년 교회 비전</p><h2 class="tl" data-i18n="vis.title">그리스도와의 연합</h2><p class="st" data-i18n="vis.sub">예수님 안에, 말씀 안에 거하는 삶</p><q class="dt" data-i18n="vis.verse">“너희가 내 안에 거하고 내 말이 너희 안에 거하면 무엇이든지 원하는 대로 구하라 그리하면 이루리라”</q><cite class="dt" data-i18n="vis.ref">요한복음 15:7</cite></div>
   </div>
-  <ul class="quick">
+  <div class="quick"><ul>
     <li><a href="worship.html#first" data-first><b data-i18n="qk.first">처음 오셨나요?</b><span data-i18n="qk.firstVal">예배 순서와 자주 묻는 질문</span></a></li>
     <li><a href="news.html#bulletin" data-jubo><b data-i18n="qk.bulletin">이번 주 주보</b><span data-jubo-of>PDF로 바로 보기</span></a></li>
     <li><a href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener"><b data-i18n="qk.video">예배 영상</b><span data-i18n="qk.videoVal">유튜브에서 보기</span></a></li>
     <li><a href="visit.html"><b data-i18n="nav.visit">오시는 길</b><span data-i18n="qk.visitVal">혜화역에서 도보 약 10분</span></a></li>
-  </ul>
-  <button type="button" class="hero-x" id="heroX"><span data-i18n="hero.close">글 다시 보기</span></button>
+  </ul></div>
 </section>
 
-<!-- ═══ 예배와 모임 ═══ -->
+<!-- ═══ 예배와 모임: 영상과 시간표가 같은 크기로 마주 봅니다 ═══ -->
 <section class="sec" id="h-worship">
-  <div class="sec-hd"><h2 data-i18n="worship.title">예배와 모임</h2><div class="side"><span data-i18n="worship.sub">현장 예배와 Zoom 온라인 예배를 함께 드립니다. 처음 오시는 분도 언제든지 환영합니다.</span></div></div>
-  <div class="two">
-    <div class="a"><div class="bleed-l"><div class="video" data-yt="https://www.youtube.com/embed/videoseries?list=UUPAt51Ow-tQ5jloTl4kBlOg"><a class="yt-fallback" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube @iscskku2020</a><noscript><iframe src="https://www.youtube.com/embed/videoseries?list=UUPAt51Ow-tQ5jloTl4kBlOg" title="ISC SKKU Seoul YouTube" loading="lazy" allowfullscreen></iframe></noscript></div><p class="vcap"><a class="lk" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener" data-i18n="yt.cap">지난 예배 영상 다시 보기</a><span>@iscskku2020</span></p></div></div>
-    <div class="b">
-      <dl class="tt"><div><dt data-i18n="day.sun">주일</dt><dd><span class="t" data-i18n="w1.at">오후 3:00</span><span class="n" data-i18n="w1.t">주일예배</span></dd><dd><span class="t" data-i18n="w1.at">오후 3:00</span><span class="n" data-i18n="w5.t">주일학교</span></dd><dd><span class="t" data-i18n="w3.at">예배 후</span><span class="n" data-i18n="w3.t">셀 모임</span></dd></div><div><dt data-i18n="day.wed">수요일</dt><dd><span class="t" data-i18n="w2.at">저녁 6:00~9:00</span><span class="n" data-i18n="w2.t">교두보 기도회 (BPM)</span><span class=note data-bpm=rest hidden></span></dd></div><div><dt data-i18n="day.week">평일</dt><dd><span class="t" data-i18n="w4.at">상시 개방</span><span class="n" data-i18n="w4.t">샬롬 라운지</span></dd></div></dl>
-      <p class="more"><a class="lk" href="worship.html" data-i18n="w.more">예배와 모임 자세히 보기</a></p>
-      <a class="firstbox" href="worship.html#first" data-first><b data-i18n="fb.title">교회가 처음이신가요?</b><span data-i18n="fb.desc">예배 순서와 오시는 길, 자주 묻는 질문을 한곳에 모아 두었습니다.</span></a>
-    </div>
+  <div class="sec-hd has-go"><div><h2 data-i18n="worship.title">예배와 모임</h2><p class="sd" data-i18n="worship.sub">현장 예배와 Zoom 온라인 예배를 함께 드립니다. 처음 오시는 분도 언제든지 환영합니다.</p></div><a class="go" href="worship.html"><span class="sr" data-i18n="worship.title">예배와 모임</span> <span data-i18n="more">자세히 보기</span></a></div>
+  <div class="pairs">
+    <div class="video" data-yt="https://www.youtube.com/embed/videoseries?list=UUPAt51Ow-tQ5jloTl4kBlOg"><a class="yt-fallback" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube @iscskku2020</a><noscript><iframe src="https://www.youtube.com/embed/videoseries?list=UUPAt51Ow-tQ5jloTl4kBlOg" title="ISC SKKU Seoul YouTube" loading="lazy" allowfullscreen></iframe></noscript></div>
+    <dl class="tt"><div><dt data-i18n="day.sun">주일</dt><dd><span class="n" data-i18n="w1.t">주일예배</span><span class="t" data-i18n="w1.at">오후 3:00</span></dd><dd><span class="n" data-i18n="w5.t">주일학교</span><span class="t" data-i18n="w1.at">오후 3:00</span></dd><dd><span class="n" data-i18n="w3.t">셀 모임</span><span class="t" data-i18n="w3.at">예배 후</span></dd></div><div><dt data-i18n="day.wed">수요일</dt><dd><span class="n" data-i18n="w2.t">교두보 기도회 (BPM)</span><span class="t" data-i18n="w2.at">저녁 6:00~9:00</span><span class=note data-bpm=rest hidden></span></dd></div><div><dt data-i18n="day.week">평일</dt><dd><span class="n" data-i18n="w4.t">샬롬 라운지</span><span class="t" data-i18n="w4.at">상시 개방</span></dd></div></dl>
+    <a class="linkbar yt" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener"><span><b data-i18n="yt.cap">지난 예배 영상 다시 보기</b><span>@iscskku2020</span></span></a>
+    <a class="linkbar fb" href="worship.html#first" data-first><span><b data-i18n="fb.title">교회가 처음이신가요?</b><span data-i18n="qk.firstVal">예배 순서와 자주 묻는 질문</span></span></a>
   </div>
 </section>
 
 <!-- ═══ 이번 주 소식과 주보 (news.txt 와 jubo 폴더에서 저절로 만들어집니다) ═══
      제목만 보이고, 종이 한 장이 차례로 내려가며 하나씩 짚어 줍니다. 제목을 누르면 그 자리에서 내용이 열립니다. -->
 <section class="sec tone" id="h-news">
-  <div class="sec-hd"><h2 data-i18n="news.title">이번 주 소식</h2><div class="side"><b data-week>매주 주일에 새 소식과 주보를 올립니다.</b></div></div>
+  <div class="sec-hd has-go"><div><h2 data-i18n="news.title">이번 주 소식</h2><p class="sd"><b data-week>매주 주일에 새 소식과 주보를 올립니다.</b></p></div><a class="go" href="news.html"><span class="sr" data-i18n="news.title">이번 주 소식</span> <span data-i18n="more.all">전체 보기</span></a></div>
   <div class="two">
     <div class="a">
       <div class="roll" id="roll">
         <!-- 아래 두 줄은 소식을 받기 전(그리고 검색 로봇)에게 보이는 글입니다. 소식이 오면 저절로 바뀝니다. -->
         <ol class="roll-list" id="homeNews"><li class="rl"><p class="rl-b"><span class="rl-n">01</span><span>주일예배는 매주 일요일 오후 3시에 드립니다.</span></p></li><li class="rl"><p class="rl-b"><span class="rl-n">02</span><span>새 소식과 주보는 매주 주일에 올립니다.</span></p></li></ol>
-        <div class="roll-bar"><a class="lk" href="news.html" data-i18n="news.more">소식 전체 보기</a>
-          <div class="ctl" id="rollCtl" hidden><span class="n" id="rollN">01 / 08</span><button type="button" id="rollPrev" aria-label="이전 소식" data-i18n-label="nb.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><button type="button" id="rollPlay" aria-label="소식 넘김 멈추기"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8l9.5 6.2-9.5 6.2z"/></svg></button><button type="button" id="rollNext" aria-label="다음 소식" data-i18n-label="nb.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></div>
-        </div>
+        <div class="roll-bar"><div class="ctl" id="rollCtl" hidden><span class="n" id="rollN">01 / 08</span><button type="button" id="rollPrev" aria-label="이전 소식" data-i18n-label="nb.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><button type="button" id="rollPlay" aria-label="소식 넘김 멈추기"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8l9.5 6.2-9.5 6.2z"/></svg></button><button type="button" id="rollNext" aria-label="다음 소식" data-i18n-label="nb.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></div></div>
       </div>
     </div>
     <div class="b">
@@ -270,44 +258,48 @@ d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remo
 
 <!-- ═══ 우리 교회: 사진 한 장과 소개가 나란히 ═══ -->
 <section class="sec" id="h-church">
-  <div class="two story">
-    <div class="a"><!-- ▶ 사진 바꾸기: photos 폴더의 photo1.jpg ~ photo5.jpg 를 같은 이름으로 덮어쓰시면 됩니다. photo6.jpg 부터는 올리기만 하면 맨 뒤에 저절로 이어집니다. -->
-  <div class="gal one" role="group" aria-label="교회 사진" data-i18n-label="gal.aria">
-    <ul class="gal-track" tabindex="0" aria-label="교회 사진" data-i18n-label="gal.aria">
-      <li><img src="photos/photo5.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1600" loading="lazy" decoding="async"></li>
-      <li><img src="photos/photo4.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1351" loading="lazy" decoding="async"></li>
-      <li><img src="photos/photo3.jpg" alt="교회 식구들이 함께 찍은 사진" width="1440" height="811" loading="lazy" decoding="async"></li>
-      <li><img src="photos/photo2.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1508" loading="lazy" decoding="async"></li>
-      <li><img src="photos/photo1.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1243" loading="lazy" decoding="async"></li>
-    </ul>
-    <div class="gal-bar"><span class="cap"></span><span class="ctl gal-ctl"><button type="button" data-go="-1" aria-label="이전 사진" data-i18n-label="gal.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span class="n">1 / 5</span><button type="button" data-go="1" aria-label="다음 사진" data-i18n-label="gal.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></span></div>
-  </div></div>
-    <div class="b">
-      <h2 class="say" data-i18n="about.say">캠퍼스에서 만난 유학생 한 사람이 예수님을 만나고, 본국으로 돌아가 복음을 전하기까지 함께 걷습니다.</h2>
+  <div class="sec-hd has-go"><div><h2 data-i18n="nav.about">교회 소개</h2></div><a class="go" href="about.html"><span class="sr" data-i18n="nav.about">교회 소개</span> <span data-i18n="more">자세히 보기</span></a></div>
+  <div class="two mid">
+    <div><!-- ▶ 사진 바꾸기: photos 폴더의 photo1.jpg ~ photo5.jpg 를 같은 이름으로 덮어쓰시면 됩니다. photo6.jpg 부터는 올리기만 하면 맨 뒤에 저절로 이어집니다. -->
+      <div class="gal" role="group" aria-label="교회 사진" data-i18n-label="gal.aria">
+      <ul class="gal-track" tabindex="0" aria-label="교회 사진" data-i18n-label="gal.aria">
+        <li><img src="photos/photo5.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1600" loading="lazy" decoding="async"></li>
+        <li><img src="photos/photo4.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1351" loading="lazy" decoding="async"></li>
+        <li><img src="photos/photo3.jpg" alt="교회 식구들이 함께 찍은 사진" width="1440" height="811" loading="lazy" decoding="async"></li>
+        <li><img src="photos/photo2.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1508" loading="lazy" decoding="async"></li>
+        <li><img src="photos/photo1.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1243" loading="lazy" decoding="async"></li>
+      </ul>
+      <div class="gal-bar"><span class="cap"></span><span class="ctl gal-ctl"><button type="button" data-big aria-label="사진 크게 보기" data-i18n-label="zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5v-5h5M14.5 4.5h5v5M19.5 14.5v5h-5M9.5 19.5h-5v-5"/></svg></button><button type="button" data-go="-1" aria-label="이전 사진" data-i18n-label="gal.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span class="n">1 / 5</span><button type="button" data-go="1" aria-label="다음 사진" data-i18n-label="gal.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></span></div>
+      </div></div>
+    <div class="story">
+      <p class="say" data-i18n="about.say">캠퍼스에서 만난 유학생 한 사람이 예수님을 만나고, 본국으로 돌아가 복음을 전하기까지 함께 걷습니다.</p>
       <div class="txt"><p data-i18n="about.lead">ISC SKKU Seoul은 성균관대학교에 재학 중인 외국인 유학생, 특히 중국인 유학생에게 예수 그리스도의 복음을 전하고, 참된 그리스도인으로 살아가도록 돕는 유학생 선교 공동체입니다.</p></div>
       <ul class="vlist"><li><span data-i18n="vision.1">예배(말씀·기도·찬양)를 사모하는 교회</span></li><li><span data-i18n="vision.2">복음 증거와 고백이 있는 교회</span></li><li><span data-i18n="vision.3">유학생 선교사를 양육하는 교회</span></li></ul>
-      <p class="links"><a class="lk" href="about.html" data-i18n="about.more">교회 소개 더 보기</a><a class="lk" href="ministry.html" data-i18n="ministry.more">주요 사역 보기</a></p>
+      <p class="links"><a class="lk" href="ministry.html" data-i18n="ministry.more">주요 사역 보기</a></p>
     </div>
   </div>
 </section>
 
 <!-- ═══ 오시는 길 ═══ -->
 <section class="sec tone" id="h-visit">
-  <div class="two">
-    <div class="a">
-      <h2 class="h2" data-i18n="nav.visit">오시는 길</h2>
+  <div class="sec-hd has-go"><div><h2 data-i18n="nav.visit">오시는 길</h2></div><a class="go" href="visit.html"><span class="sr" data-i18n="nav.visit">오시는 길</span> <span data-i18n="more">자세히 보기</span></a></div>
+  <div class="two mid">
+    <div>
       <p class="addr" data-i18n="place">서울 종로구 명륜길 22, 2층</p>
-      <p class="way"><b><span data-i18n="visit.transitVal">지하철 4호선 혜화역 4번 출구</span></b><span data-i18n="visit.transitSub">성균관대학교 방면 도보 약 10분 · 마을버스 종로08 이용 가능</span></p>
+      <dl class="info">
+        <div><dt data-i18n="way.subway">지하철</dt><dd data-i18n="way.subwayVal">4호선 혜화역 4번 출구에서 <span class="nw">도보 약 10분</span></dd></div>
+        <div><dt data-i18n="way.bus">마을버스</dt><dd data-i18n="way.busVal">종로08</dd></div>
+        <div><dt data-i18n="dl.service">주일예배</dt><dd data-i18n="now.every">매주 일요일 오후&nbsp;3:00</dd></div>
+      </dl>
       <p class="cta"><a class="btn" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener" data-i18n="map.naver">네이버 지도</a><a class="btn line" href="https://www.google.com/maps?cid=5142664069076694680" target="_blank" rel="noopener" data-i18n="map.google">구글 지도</a></p>
-      <p class="more"><a class="lk" href="visit.html" data-i18n="visit.more">오시는 길 자세히 보기</a></p>
     </div>
-    <div class="b"><div class="bleed-r"><div class="map"><a href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span class="sr" data-i18n="map.open">네이버 지도에서 크게 보기</span>
-        <img src="assets/2027/map.svg" alt="" width="1351" height="760" loading="lazy" decoding="async">
+    <div><div class="map"><a href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span class="sr" data-i18n="map.open">네이버 지도에서 크게 보기</span>
+        <img src="assets/site/map.svg" alt="" width="1351" height="760" loading="lazy" decoding="async">
         <span class="mk campus" style="left:13.73%;top:33.55%"><span data-i18n="map.campus">성균관대학교</span></span>
         <span class="mk walk" style="left:38.49%;top:50%"><span class="lg" data-i18n="map.walk">도보 약 10분</span><span class="sh" data-i18n="map.walkShort">약 10분</span></span>
         <span class="mk exit" style="left:67.43%;top:84.66%"><i>4</i><b><span class="lg" data-i18n="map.exit">혜화역 4번 출구</span><span class="sh" data-i18n="map.exitShort">혜화역</span></b></span>
         <span class="mk church" style="left:30.79%;top:14.08%"><i></i><b>ISC SKKU Seoul</b></span></a></div>
-      <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div></div>
+      <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
   </div>
 </section>
 
@@ -315,19 +307,19 @@ d.classList.add('fold');var t0=Date.now(),went=0;function end(){d.classList.remo
 
 <footer class="ft" id="ft">
   <div class="ft-in">
-    <div class="ft-b"><img src="assets/logo-white.png" alt="" width="245" height="120" loading="lazy"><p><b>ISC SKKU Seoul</b><span data-i18n="foot.since">성균관대 유학생교회 · Since 2020</span></p></div>
+    <div class="ft-b"><img src="assets/logo1.png" alt="" width="245" height="120" loading="lazy"><p><b>ISC SKKU Seoul</b><span data-i18n="foot.since">성균관대 유학생교회 · Since 2020</span></p></div>
     <dl class="ft-i">
       <div><dt data-i18n="dl.service">주일예배</dt><dd data-i18n="now.every">매주 일요일 오후&nbsp;3:00</dd></div>
       <div><dt data-i18n="foot.prayer">기도회</dt><dd><span data-i18n="foot.prayerVal">수요일 저녁 6:00</span> <span class="soft" data-bpm="short" hidden></span></dd></div>
       <div><dt data-i18n="visit.addr">주소</dt><dd data-i18n="place">서울 종로구 명륜길 22, 2층</dd></div>
       <div><dt data-i18n="visit.email">이메일</dt><dd><a href="mailto:iscskku.seoul@gmail.com">iscskku.seoul@gmail.com</a></dd></div>
     </dl>
-    <div class="ft-n">
+    <div class="ft-m">
       <ul><li><a href="about.html" data-i18n="nav.about">교회 소개</a></li><li><a href="worship.html" data-i18n="nav.worship">예배 안내</a></li><li><a href="ministry.html" data-i18n="nav.ministry">사역</a></li><li><a href="news.html" data-i18n="nav.news">교회 소식</a></li><li><a href="visit.html" data-i18n="nav.visit">오시는 길</a></li></ul>
       <!-- ▶ 연관 채널 표시: 네이버 검색이 이 사이트와 유튜브·네이버 지도를 같은 교회로 알아보게 합니다 -->
-      <div class="ft-c"><ul itemscope itemtype="https://schema.org/Organization"><li hidden><meta itemprop="name" content="ISC SKKU Seoul"><link itemprop="url" href="https://iscskku.co.kr/"></li><li><a itemprop="sameAs" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube</a></li><li><a itemprop="sameAs" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span data-i18n="map.naver">네이버 지도</span></a></li></ul>
-      <span>© 2020 ISC SKKU Seoul</span></div>
+      <ul itemscope itemtype="https://schema.org/Organization"><li hidden><meta itemprop="name" content="ISC SKKU Seoul"><link itemprop="url" href="https://iscskku.co.kr/"></li><li><a itemprop="sameAs" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube</a></li><li><a itemprop="sameAs" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span data-i18n="map.naver">네이버 지도</span></a></li></ul>
     </div>
+    <p class="ft-n">© 2020 ISC SKKU Seoul</p>
   </div>
 </footer>
 

@@ -21,7 +21,7 @@
 <meta property="og:title" content="오시는 길 | ISC SKKU Seoul 성균관대 유학생교회">
 <meta property="og:description" content="서울 종로구 명륜길 22, 2층. 지하철 4호선 혜화역 4번 출구에서 성균관대 방면 도보 약 10분. 이메일 문의와 온라인 헌금 안내.">
 <meta property="og:url" content="https://iscskku.co.kr/visit.html">
-<meta property="og:image" content="https://iscskku.co.kr/assets/2027/share.jpg">
+<meta property="og:image" content="https://iscskku.co.kr/assets/site/share3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="ISC SKKU Seoul 성균관대 유학생교회 · 매주 일요일 오후 3시">
@@ -31,7 +31,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="오시는 길 | ISC SKKU Seoul 성균관대 유학생교회">
 <meta name="twitter:description" content="서울 종로구 명륜길 22, 2층. 지하철 4호선 혜화역 4번 출구에서 성균관대 방면 도보 약 10분. 이메일 문의와 온라인 헌금 안내.">
-<meta name="twitter:image" content="https://iscskku.co.kr/assets/2027/share.jpg">
+<meta name="twitter:image" content="https://iscskku.co.kr/assets/site/share3.jpg">
 
 <meta name="theme-color" content="#FFFFFF">
 <meta name="format-detection" content="telephone=no">
@@ -41,11 +41,10 @@
 <meta name="apple-mobile-web-app-title" content="ISC SKKU">
 
 <!-- 첫 화면에 꼭 필요한 글꼴과 사진을 먼저 받습니다 (모두 이 홈페이지 안의 파일입니다) -->
-<link rel="preload" as="font" type="font/woff2" href="assets/2027/fonts/core.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/2027/p-visit.jpg" media="(min-width:900px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/2027/p-visit-m.jpg" media="(max-width:899px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/2027/site.css?v=20261229">
-<script src="assets/2027/site.js?v=20261229" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="assets/site/fonts/core.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/site/p-visit.jpg?v=20261229c" fetchpriority="high">
+<link rel="stylesheet" href="assets/site/site.css?v=20261229c">
+<script src="assets/site/site.js?v=20261229c" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,9 +71,12 @@
 
 <a class="skip" href="#main">본문 바로가기</a>
 
+<!-- ═══ 메뉴바: 로고, 메뉴 다섯 칸, 언어, 새가족 등록이 한 막대 안에 있습니다 ═══ -->
 <header class="hd at-top" id="hd">
-  <div class="hd-l">
+  <div class="bar">
     <a class="brand" href="./"><img src="assets/logo1.png" alt="ISC SKKU Seoul 홈" width="245" height="120"><span aria-hidden="true"><b>ISC SKKU Seoul</b><span data-i18n="brand.sub">성균관대 유학생교회</span></span></a>
+    <div class="mega" aria-hidden="true"></div>
+    <p class="mega-l" aria-hidden="true"><b><span data-i18n="w1.t">주일예배</span></b><span data-i18n="now.every">매주 일요일 오후&nbsp;3:00</span><br><span data-i18n="place">서울 종로구 명륜길 22, 2층</span></p>
     <nav class="gnb" id="gnb" aria-label="주 메뉴">
       <ul class="gnb-list">
         <li class="gnb-item" data-sec="about"><a class="gnb-top" href="about.html" data-i18n="nav.about">교회 소개</a>
@@ -89,17 +91,16 @@
           <ul class="gnb-sub"><li><a href="visit.html#map" data-i18n="sub.map">찾아오시는 길</a></li><li><a href="visit.html#contact" data-i18n="sub.contact">연락처</a></li><li><a href="visit.html#offering" data-i18n="sub.offering">온라인 헌금</a></li></ul></li>
       </ul>
     </nav>
+    <div class="util">
+      <div class="lang" role="group" aria-label="Language / 语言 / 언어"><button type="button" data-lang="ko" lang="ko" aria-label="한국어"><span class="lg">한국어</span><span class="sh">한</span></button><button type="button" data-lang="zh" lang="zh-CN" aria-label="中文"><span class="lg">中文</span><span class="sh">中</span></button><button type="button" data-lang="en" lang="en" aria-label="EN"><span class="lg">EN</span><span class="sh">EN</span></button></div>
+      <!-- ▶ 새가족 등록 구글 폼 주소 -->
+      <a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="nav.register">새가족 등록</a>
+      <a class="mbtn" id="mbtn" href="#ft" role="button" aria-label="메뉴" data-i18n-label="menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></a>
+    </div>
   </div>
-  <div class="hd-r">
-    <div class="lang" role="group" aria-label="Language / 语言 / 언어"><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">EN</button></div>
-    <!-- ▶ 새가족 등록 구글 폼 주소 -->
-    <a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="nav.register">새가족 등록</a>
-    <a class="mbtn" id="mbtn" href="#ft" role="button" aria-label="메뉴" data-i18n-label="menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></a>
-  </div>
-  <div class="mega-bg" aria-hidden="true"></div>
 </header>
 <script>
-/* 맨 위에서는 빛줄기가 화면 끝까지 닿도록 머리글 바탕을 비우고, 조금이라도 내리면 흰 머리글로 */
+/* 맨 위에서는 테두리가 있는 막대로, 조금이라도 내리면 화면 위에 붙은 메뉴바로 */
 (function(){var h=document.getElementById('hd'),b=document.body;function f(){if(b.classList.contains('lock'))return;h.classList.toggle('at-top',(window.pageYOffset||0)<9);}f();window.addEventListener('scroll',f,{passive:true});})();
 </script>
 
@@ -117,25 +118,27 @@
 
 <main id="main" tabindex="-1">
 
-<!-- ═══ 머리: 홈과 같은 빛줄기, 이 페이지의 사진 ═══ -->
-<div class="sub" style="--Bp:16vw">
-  <div class="beam" aria-hidden="true"><picture class="sun"><source media="(max-width:899px)" srcset="assets/2027/sun-m.jpg"><img src="assets/2027/sun.jpg" alt="" width="540" height="860"></picture><picture class="sea"><source media="(max-width:899px)" srcset="assets/2027/sea-m.jpg"><img src="assets/2027/sea.jpg" alt="" width="600" height="1128"></picture></div>
-  <div class="band" aria-hidden="true"><picture><source media="(max-width:899px)" srcset="assets/2027/p-visit-m.jpg"><img src="assets/2027/p-visit.jpg" alt="" width="2200" height="352" fetchpriority="high"></picture></div>
-  <div class="ht"><h1 data-i18n="nav.visit">오시는 길</h1><p class="lead" data-i18n="visit.lead">지하철 4호선 혜화역 4번 출구에서 도보 약 10분입니다.</p></div>
-  <nav class="toc" aria-label="이 페이지의 차례"><ul><li><a href="#map" data-i18n="sub.map">찾아오시는 길</a></li><li><a href="#contact" data-i18n="sub.contact">연락처</a></li><li><a href="#offering" data-i18n="sub.offering">온라인 헌금</a></li></ul></nav>
+<!-- ═══ 머리: 제목, 이 페이지의 사진, 차례 ═══
+     ▶ 사진을 바꾸려면 assets/site 폴더의 p-visit.jpg (가로 1280, 세로 540) 를 같은 이름으로 덮어쓰시면 됩니다. -->
+<div class="sub">
+  <div class="sub-in">
+    <div><h1 data-i18n="nav.visit">오시는 길</h1><p class="lead" data-i18n="visit.lead">지하철 4호선 혜화역 4번 출구에서 도보 약 10분입니다.</p></div>
+    <div class="ph" aria-hidden="true"><img src="assets/site/p-visit.jpg?v=20261229c" alt="" width="1280" height="540" fetchpriority="high"></div>
+  </div>
+  <nav class="tabs" aria-label="이 페이지의 차례"><ul><li><a href="#map" data-i18n="sub.map">찾아오시는 길</a></li><li><a href="#contact" data-i18n="sub.contact">연락처</a></li><li><a href="#offering" data-i18n="sub.offering">온라인 헌금</a></li></ul></nav>
 </div>
 
 <section class="sec" id="map">
-  <div class="sec-hd"><h2 data-i18n="walk.title">혜화역에서 걸어오는 길</h2><div class="side"></div></div>
-  <div class="two">
-    <div class="a"><div class="bleed-l"><div class="map"><a href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span class="sr" data-i18n="map.open">네이버 지도에서 크게 보기</span>
-        <img src="assets/2027/map.svg" alt="" width="1351" height="760" loading="lazy" decoding="async">
+  <div class="sec-hd"><div><h2 data-i18n="walk.title">혜화역에서 걸어오는 길</h2></div></div>
+  <div class="two mid">
+    <div><div class="map"><a href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span class="sr" data-i18n="map.open">네이버 지도에서 크게 보기</span>
+        <img src="assets/site/map.svg" alt="" width="1351" height="760" loading="lazy" decoding="async">
         <span class="mk campus" style="left:13.73%;top:33.55%"><span data-i18n="map.campus">성균관대학교</span></span>
         <span class="mk walk" style="left:38.49%;top:50%"><span class="lg" data-i18n="map.walk">도보 약 10분</span><span class="sh" data-i18n="map.walkShort">약 10분</span></span>
         <span class="mk exit" style="left:67.43%;top:84.66%"><i>4</i><b><span class="lg" data-i18n="map.exit">혜화역 4번 출구</span><span class="sh" data-i18n="map.exitShort">혜화역</span></b></span>
         <span class="mk church" style="left:30.79%;top:14.08%"><i></i><b>ISC SKKU Seoul</b></span></a></div>
-      <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div></div>
-    <div class="b">
+      <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+    <div>
       <ol class="wlk"><li><b data-i18n="walk.s1">혜화역 4번 출구</b><span data-i18n="walk.s1d">지하철 4호선</span></li><li><b data-i18n="walk.s2">성균관로를 따라 걷기</b><span data-i18n="walk.s2d">성균관대학교 정문 방향으로 약 10분</span></li><li><b>ISC SKKU Seoul</b><span data-i18n="walk.s3d">명륜길 22, 2층</span></li></ol>
       <p class="cta"><a class="btn" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener" data-i18n="visit.naver">네이버 지도로 길찾기</a><a class="btn line" href="https://www.google.com/maps?cid=5142664069076694680" target="_blank" rel="noopener" data-i18n="visit.google">구글 지도로 보기</a></p>
     </div>
@@ -143,19 +146,17 @@
 </section>
 
 <section class="sec tone" id="contact">
-  <div class="sec-hd"><h2 data-i18n="visit.contactTitle">연락처와 온라인 헌금</h2><div class="side"></div></div>
+  <div class="sec-hd"><div><h2 data-i18n="visit.contactTitle">연락처와 온라인 헌금</h2></div></div>
   <div class="two">
-    <div class="a"><div class="bleed-l gmap"><iframe src="https://www.google.com/maps?q=%EC%84%B1%EA%B7%A0%EA%B4%80%EB%8C%80%20%EC%9C%A0%ED%95%99%EC%83%9D%EA%B5%90%ED%9A%8C&hl=ko&z=17&output=embed" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>
-    <div class="b">
-      <dl class="info">
+    <div class="gmap"><iframe src="https://www.google.com/maps?q=%EC%84%B1%EA%B7%A0%EA%B4%80%EB%8C%80%20%EC%9C%A0%ED%95%99%EC%83%9D%EA%B5%90%ED%9A%8C&hl=ko&z=17&output=embed" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <dl class="info">
         <div><dt data-i18n="visit.addr">주소</dt><dd><span data-i18n="place">서울 종로구 명륜길 22, 2층</span><small data-i18n="visit.addrSub">성균관대학교 서울(인문사회)캠퍼스 인근</small></dd></div>
         <div><dt data-i18n="visit.transit">대중교통</dt><dd><span data-i18n="visit.transitVal">지하철 4호선 혜화역 4번 출구</span><small data-i18n="visit.transitSub">성균관대학교 방면 도보 약 10분 · 마을버스 종로08 이용 가능</small></dd></div>
         <div><dt data-i18n="w1.t">주일예배</dt><dd><span data-i18n="now.every">매주 일요일 오후&nbsp;3:00</span><small data-i18n="visit.serviceSub">현장 예배 + Zoom 온라인 동시 진행</small></dd></div>
         <div><dt data-i18n="visit.email">이메일</dt><dd><a class="lk" href="mailto:iscskku.seoul@gmail.com">iscskku.seoul@gmail.com</a></dd></div>
-        <!-- ▶ 계좌번호가 바뀌면 이 줄과 assets/2027/site.js 의 ACCOUNT, visit.bank 를 함께 고치세요 -->
+        <!-- ▶ 계좌번호가 바뀌면 이 줄과 assets/site/site.js 의 ACCOUNT, visit.bank 를 함께 고치세요 -->
         <div id="offering"><dt data-i18n="visit.offering">온라인 헌금</dt><dd class="acct"><span data-i18n="visit.bank">우리은행 1005-303-895466</span><button type="button" class="copy" id="copyBtn" aria-live="polite"><span data-i18n="copy.btn">계좌번호 복사</span></button><small data-i18n="visit.offeringSub">예금주: ISCSKKU 교회</small></dd></div>
-      </dl>
-    </div>
+    </dl>
   </div>
 </section>
 
@@ -163,19 +164,19 @@
 
 <footer class="ft" id="ft">
   <div class="ft-in">
-    <div class="ft-b"><img src="assets/logo-white.png" alt="" width="245" height="120" loading="lazy"><p><b>ISC SKKU Seoul</b><span data-i18n="foot.since">성균관대 유학생교회 · Since 2020</span></p></div>
+    <div class="ft-b"><img src="assets/logo1.png" alt="" width="245" height="120" loading="lazy"><p><b>ISC SKKU Seoul</b><span data-i18n="foot.since">성균관대 유학생교회 · Since 2020</span></p></div>
     <dl class="ft-i">
       <div><dt data-i18n="dl.service">주일예배</dt><dd data-i18n="now.every">매주 일요일 오후&nbsp;3:00</dd></div>
       <div><dt data-i18n="foot.prayer">기도회</dt><dd><span data-i18n="foot.prayerVal">수요일 저녁 6:00</span> <span class="soft" data-bpm="short" hidden></span></dd></div>
       <div><dt data-i18n="visit.addr">주소</dt><dd data-i18n="place">서울 종로구 명륜길 22, 2층</dd></div>
       <div><dt data-i18n="visit.email">이메일</dt><dd><a href="mailto:iscskku.seoul@gmail.com">iscskku.seoul@gmail.com</a></dd></div>
     </dl>
-    <div class="ft-n">
+    <div class="ft-m">
       <ul><li><a href="about.html" data-i18n="nav.about">교회 소개</a></li><li><a href="worship.html" data-i18n="nav.worship">예배 안내</a></li><li><a href="ministry.html" data-i18n="nav.ministry">사역</a></li><li><a href="news.html" data-i18n="nav.news">교회 소식</a></li><li><a href="visit.html" data-i18n="nav.visit">오시는 길</a></li></ul>
       <!-- ▶ 연관 채널 표시: 네이버 검색이 이 사이트와 유튜브·네이버 지도를 같은 교회로 알아보게 합니다 -->
-      <div class="ft-c"><ul itemscope itemtype="https://schema.org/Organization"><li hidden><meta itemprop="name" content="ISC SKKU Seoul"><link itemprop="url" href="https://iscskku.co.kr/"></li><li><a itemprop="sameAs" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube</a></li><li><a itemprop="sameAs" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span data-i18n="map.naver">네이버 지도</span></a></li></ul>
-      <span>© 2020 ISC SKKU Seoul</span></div>
+      <ul itemscope itemtype="https://schema.org/Organization"><li hidden><meta itemprop="name" content="ISC SKKU Seoul"><link itemprop="url" href="https://iscskku.co.kr/"></li><li><a itemprop="sameAs" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube</a></li><li><a itemprop="sameAs" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span data-i18n="map.naver">네이버 지도</span></a></li></ul>
     </div>
+    <p class="ft-n">© 2020 ISC SKKU Seoul</p>
   </div>
 </footer>
 

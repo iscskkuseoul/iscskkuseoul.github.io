@@ -21,7 +21,7 @@
 <meta property="og:title" content="사역 | ISC SKKU Seoul 성균관대 유학생교회">
 <meta property="og:description" content="소그룹 성경공부, 세례 교육과 세례식, 제자양육 프로그램, 유학생 리더 훈련 등 주요 사역과 함께한 순간들을 사진으로 소개합니다.">
 <meta property="og:url" content="https://iscskku.co.kr/ministry.html">
-<meta property="og:image" content="https://iscskku.co.kr/assets/2027/share.jpg">
+<meta property="og:image" content="https://iscskku.co.kr/assets/site/share3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="ISC SKKU Seoul 성균관대 유학생교회 · 매주 일요일 오후 3시">
@@ -31,7 +31,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="사역 | ISC SKKU Seoul 성균관대 유학생교회">
 <meta name="twitter:description" content="소그룹 성경공부, 세례 교육과 세례식, 제자양육 프로그램, 유학생 리더 훈련 등 주요 사역과 함께한 순간들을 사진으로 소개합니다.">
-<meta name="twitter:image" content="https://iscskku.co.kr/assets/2027/share.jpg">
+<meta name="twitter:image" content="https://iscskku.co.kr/assets/site/share3.jpg">
 
 <meta name="theme-color" content="#FFFFFF">
 <meta name="format-detection" content="telephone=no">
@@ -41,11 +41,10 @@
 <meta name="apple-mobile-web-app-title" content="ISC SKKU">
 
 <!-- 첫 화면에 꼭 필요한 글꼴과 사진을 먼저 받습니다 (모두 이 홈페이지 안의 파일입니다) -->
-<link rel="preload" as="font" type="font/woff2" href="assets/2027/fonts/core.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/2027/p-ministry.jpg" media="(min-width:900px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/2027/p-ministry-m.jpg" media="(max-width:899px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/2027/site.css?v=20261229">
-<script src="assets/2027/site.js?v=20261229" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="assets/site/fonts/core.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/site/p-ministry.jpg?v=20261229c" fetchpriority="high">
+<link rel="stylesheet" href="assets/site/site.css?v=20261229c">
+<script src="assets/site/site.js?v=20261229c" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,9 +71,12 @@
 
 <a class="skip" href="#main">본문 바로가기</a>
 
+<!-- ═══ 메뉴바: 로고, 메뉴 다섯 칸, 언어, 새가족 등록이 한 막대 안에 있습니다 ═══ -->
 <header class="hd at-top" id="hd">
-  <div class="hd-l">
+  <div class="bar">
     <a class="brand" href="./"><img src="assets/logo1.png" alt="ISC SKKU Seoul 홈" width="245" height="120"><span aria-hidden="true"><b>ISC SKKU Seoul</b><span data-i18n="brand.sub">성균관대 유학생교회</span></span></a>
+    <div class="mega" aria-hidden="true"></div>
+    <p class="mega-l" aria-hidden="true"><b><span data-i18n="w1.t">주일예배</span></b><span data-i18n="now.every">매주 일요일 오후&nbsp;3:00</span><br><span data-i18n="place">서울 종로구 명륜길 22, 2층</span></p>
     <nav class="gnb" id="gnb" aria-label="주 메뉴">
       <ul class="gnb-list">
         <li class="gnb-item" data-sec="about"><a class="gnb-top" href="about.html" data-i18n="nav.about">교회 소개</a>
@@ -89,17 +91,16 @@
           <ul class="gnb-sub"><li><a href="visit.html#map" data-i18n="sub.map">찾아오시는 길</a></li><li><a href="visit.html#contact" data-i18n="sub.contact">연락처</a></li><li><a href="visit.html#offering" data-i18n="sub.offering">온라인 헌금</a></li></ul></li>
       </ul>
     </nav>
+    <div class="util">
+      <div class="lang" role="group" aria-label="Language / 语言 / 언어"><button type="button" data-lang="ko" lang="ko" aria-label="한국어"><span class="lg">한국어</span><span class="sh">한</span></button><button type="button" data-lang="zh" lang="zh-CN" aria-label="中文"><span class="lg">中文</span><span class="sh">中</span></button><button type="button" data-lang="en" lang="en" aria-label="EN"><span class="lg">EN</span><span class="sh">EN</span></button></div>
+      <!-- ▶ 새가족 등록 구글 폼 주소 -->
+      <a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="nav.register">새가족 등록</a>
+      <a class="mbtn" id="mbtn" href="#ft" role="button" aria-label="메뉴" data-i18n-label="menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></a>
+    </div>
   </div>
-  <div class="hd-r">
-    <div class="lang" role="group" aria-label="Language / 语言 / 언어"><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">EN</button></div>
-    <!-- ▶ 새가족 등록 구글 폼 주소 -->
-    <a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="nav.register">새가족 등록</a>
-    <a class="mbtn" id="mbtn" href="#ft" role="button" aria-label="메뉴" data-i18n-label="menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></a>
-  </div>
-  <div class="mega-bg" aria-hidden="true"></div>
 </header>
 <script>
-/* 맨 위에서는 빛줄기가 화면 끝까지 닿도록 머리글 바탕을 비우고, 조금이라도 내리면 흰 머리글로 */
+/* 맨 위에서는 테두리가 있는 막대로, 조금이라도 내리면 화면 위에 붙은 메뉴바로 */
 (function(){var h=document.getElementById('hd'),b=document.body;function f(){if(b.classList.contains('lock'))return;h.classList.toggle('at-top',(window.pageYOffset||0)<9);}f();window.addEventListener('scroll',f,{passive:true});})();
 </script>
 
@@ -117,51 +118,50 @@
 
 <main id="main" tabindex="-1">
 
-<!-- ═══ 머리: 홈과 같은 빛줄기, 이 페이지의 사진 ═══ -->
-<div class="sub" style="--Bp:17vw">
-  <div class="beam" aria-hidden="true"><picture class="sun"><source media="(max-width:899px)" srcset="assets/2027/sun-m.jpg"><img src="assets/2027/sun.jpg" alt="" width="540" height="860"></picture><picture class="sea"><source media="(max-width:899px)" srcset="assets/2027/sea-m.jpg"><img src="assets/2027/sea.jpg" alt="" width="600" height="1128"></picture></div>
-  <div class="band" aria-hidden="true"><picture><source media="(max-width:899px)" srcset="assets/2027/p-ministry-m.jpg"><img src="assets/2027/p-ministry.jpg" alt="" width="2560" height="436" fetchpriority="high"></picture></div>
-  <div class="ht"><h1 data-i18n="nav.ministry">사역</h1><p class="lead" data-i18n="ministry.sub">유학생 한 사람이 예수님을 만나고, 제자로 자라며, 본국으로 돌아가 복음을 전하기까지 함께 걷습니다.</p></div>
-  <nav class="toc" aria-label="이 페이지의 차례"><ul><li><a href="#ministries" data-i18n="sub.ministries">주요 사역</a></li><li><a href="#gallery" data-i18n="sub.gallery">함께한 순간들</a></li></ul></nav>
+<!-- ═══ 머리: 제목, 이 페이지의 사진, 차례 ═══
+     ▶ 사진을 바꾸려면 assets/site 폴더의 p-ministry.jpg (가로 1280, 세로 540) 를 같은 이름으로 덮어쓰시면 됩니다. -->
+<div class="sub">
+  <div class="sub-in">
+    <div><h1 data-i18n="nav.ministry">사역</h1><p class="lead" data-i18n="ministry.sub">유학생 한 사람이 예수님을 만나고, 제자로 자라며, 본국으로 돌아가 복음을 전하기까지 함께 걷습니다.</p></div>
+    <div class="ph" aria-hidden="true"><img src="assets/site/p-ministry.jpg?v=20261229c" alt="" width="1280" height="540" fetchpriority="high"></div>
+  </div>
+  <nav class="tabs" aria-label="이 페이지의 차례"><ul><li><a href="#ministries" data-i18n="sub.ministries">주요 사역</a></li><li><a href="#gallery" data-i18n="sub.gallery">함께한 순간들</a></li></ul></nav>
 </div>
 
 <section class="sec" id="ministries">
-  <h2 class="sr" data-i18n="ministry.title">주요 사역</h2>
+  <div class="sec-hd"><div><h2 data-i18n="ministry.title">주요 사역</h2></div></div>
   <ol class="path"><li><h3 data-i18n="m4.t">소그룹 성경공부</h3><p data-i18n="m4.d">교재 「복음의 기초」로 유학생 리더와 교수진이 함께하는 소그룹 성경공부를 진행합니다.</p></li><li><h3 data-i18n="m1.t">세례 교육과 세례식</h3><p data-i18n="m1.d">정기적인 세례 교육과 세례식을 통해 새 생명들이 그리스도 안에서 거듭나고 있습니다.</p></li><li><h3 data-i18n="m2.t">제자양육 프로그램</h3><p data-i18n="m2.d">유학생의 제한된 체류 기간을 고려한 집중적이고 체계적인 양육: 심화 성경공부, 리더십 훈련, 신앙 기초 확립.</p></li><li><h3 data-i18n="m3.t">유학생 리더 훈련</h3><p data-i18n="m3.d">차세대 유학생 사역 리더를 세우기 위한 리더십 개발, 섬김 훈련, 사역 실습.</p></li></ol>
 </section>
 
 <section class="sec tone" id="gallery">
-  <div class="sec-hd"><h2 data-i18n="photos.title">함께한 순간들</h2><div class="side"></div></div>
+  <div class="sec-hd"><div><h2 data-i18n="photos.title">함께한 순간들</h2></div></div>
   <!-- ▶ 사진 바꾸기: photos 폴더의 photo1.jpg ~ photo5.jpg 를 같은 이름으로 덮어쓰시면 됩니다. photo6.jpg 부터는 올리기만 하면 맨 뒤에 저절로 이어집니다. -->
-  <div class="gal" role="group" aria-label="교회 사진" data-i18n-label="gal.aria">
-    <ul class="gal-track" tabindex="0" aria-label="교회 사진" data-i18n-label="gal.aria">
-      <li><img src="photos/photo5.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1600" loading="lazy" decoding="async"></li>
-      <li><img src="photos/photo4.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1351" loading="lazy" decoding="async"></li>
-      <li><img src="photos/photo3.jpg" alt="교회 식구들이 함께 찍은 사진" width="1440" height="811" loading="lazy" decoding="async"></li>
-      <li><img src="photos/photo2.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1508" loading="lazy" decoding="async"></li>
-      <li><img src="photos/photo1.jpg" alt="교회 식구들이 함께 찍은 사진" width="2400" height="1243" loading="lazy" decoding="async"></li>
-    </ul>
-    <div class="gal-bar"><span class="cap"></span><span class="ctl gal-ctl"><button type="button" data-go="-1" aria-label="이전 사진" data-i18n-label="gal.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span class="n">1 / 5</span><button type="button" data-go="1" aria-label="다음 사진" data-i18n-label="gal.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></span></div>
-  </div>
+  <ul class="album" id="album" aria-label="교회 사진" data-i18n-label="gal.aria">
+    <li><button type="button" class="zoom" data-zoom="photos/photo5.jpg" aria-label="사진 크게 보기" data-i18n-label="zoom"><img src="photos/photo5.jpg" alt="" width="2400" height="1600" loading="lazy" decoding="async"></button></li>
+    <li><button type="button" class="zoom" data-zoom="photos/photo4.jpg" aria-label="사진 크게 보기" data-i18n-label="zoom"><img src="photos/photo4.jpg" alt="" width="2400" height="1351" loading="lazy" decoding="async"></button></li>
+    <li><button type="button" class="zoom" data-zoom="photos/photo3.jpg" aria-label="사진 크게 보기" data-i18n-label="zoom"><img src="photos/photo3.jpg" alt="" width="1440" height="811" loading="lazy" decoding="async"></button></li>
+    <li><button type="button" class="zoom" data-zoom="photos/photo2.jpg" aria-label="사진 크게 보기" data-i18n-label="zoom"><img src="photos/photo2.jpg" alt="" width="2400" height="1508" loading="lazy" decoding="async"></button></li>
+    <li><button type="button" class="zoom" data-zoom="photos/photo1.jpg" aria-label="사진 크게 보기" data-i18n-label="zoom"><img src="photos/photo1.jpg" alt="" width="2400" height="1243" loading="lazy" decoding="async"></button></li>
+  </ul>
 </section>
 
 </main>
 
 <footer class="ft" id="ft">
   <div class="ft-in">
-    <div class="ft-b"><img src="assets/logo-white.png" alt="" width="245" height="120" loading="lazy"><p><b>ISC SKKU Seoul</b><span data-i18n="foot.since">성균관대 유학생교회 · Since 2020</span></p></div>
+    <div class="ft-b"><img src="assets/logo1.png" alt="" width="245" height="120" loading="lazy"><p><b>ISC SKKU Seoul</b><span data-i18n="foot.since">성균관대 유학생교회 · Since 2020</span></p></div>
     <dl class="ft-i">
       <div><dt data-i18n="dl.service">주일예배</dt><dd data-i18n="now.every">매주 일요일 오후&nbsp;3:00</dd></div>
       <div><dt data-i18n="foot.prayer">기도회</dt><dd><span data-i18n="foot.prayerVal">수요일 저녁 6:00</span> <span class="soft" data-bpm="short" hidden></span></dd></div>
       <div><dt data-i18n="visit.addr">주소</dt><dd data-i18n="place">서울 종로구 명륜길 22, 2층</dd></div>
       <div><dt data-i18n="visit.email">이메일</dt><dd><a href="mailto:iscskku.seoul@gmail.com">iscskku.seoul@gmail.com</a></dd></div>
     </dl>
-    <div class="ft-n">
+    <div class="ft-m">
       <ul><li><a href="about.html" data-i18n="nav.about">교회 소개</a></li><li><a href="worship.html" data-i18n="nav.worship">예배 안내</a></li><li><a href="ministry.html" data-i18n="nav.ministry">사역</a></li><li><a href="news.html" data-i18n="nav.news">교회 소식</a></li><li><a href="visit.html" data-i18n="nav.visit">오시는 길</a></li></ul>
       <!-- ▶ 연관 채널 표시: 네이버 검색이 이 사이트와 유튜브·네이버 지도를 같은 교회로 알아보게 합니다 -->
-      <div class="ft-c"><ul itemscope itemtype="https://schema.org/Organization"><li hidden><meta itemprop="name" content="ISC SKKU Seoul"><link itemprop="url" href="https://iscskku.co.kr/"></li><li><a itemprop="sameAs" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube</a></li><li><a itemprop="sameAs" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span data-i18n="map.naver">네이버 지도</span></a></li></ul>
-      <span>© 2020 ISC SKKU Seoul</span></div>
+      <ul itemscope itemtype="https://schema.org/Organization"><li hidden><meta itemprop="name" content="ISC SKKU Seoul"><link itemprop="url" href="https://iscskku.co.kr/"></li><li><a itemprop="sameAs" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube</a></li><li><a itemprop="sameAs" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span data-i18n="map.naver">네이버 지도</span></a></li></ul>
     </div>
+    <p class="ft-n">© 2020 ISC SKKU Seoul</p>
   </div>
 </footer>
 

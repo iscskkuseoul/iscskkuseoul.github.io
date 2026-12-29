@@ -21,7 +21,7 @@
 <meta property="og:title" content="예배 안내 | ISC SKKU Seoul 성균관대 유학생교회">
 <meta property="og:description" content="주일예배·주일학교 매주 일요일 오후 3시, 교두보 기도회 수요일 저녁 6시. 셀 모임과 샬롬 라운지, 온라인 예배, 처음 오시는 분 안내.">
 <meta property="og:url" content="https://iscskku.co.kr/worship.html">
-<meta property="og:image" content="https://iscskku.co.kr/assets/2027/share.jpg">
+<meta property="og:image" content="https://iscskku.co.kr/assets/site/share3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="ISC SKKU Seoul 성균관대 유학생교회 · 매주 일요일 오후 3시">
@@ -31,7 +31,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="예배 안내 | ISC SKKU Seoul 성균관대 유학생교회">
 <meta name="twitter:description" content="주일예배·주일학교 매주 일요일 오후 3시, 교두보 기도회 수요일 저녁 6시. 셀 모임과 샬롬 라운지, 온라인 예배, 처음 오시는 분 안내.">
-<meta name="twitter:image" content="https://iscskku.co.kr/assets/2027/share.jpg">
+<meta name="twitter:image" content="https://iscskku.co.kr/assets/site/share3.jpg">
 
 <meta name="theme-color" content="#FFFFFF">
 <meta name="format-detection" content="telephone=no">
@@ -41,11 +41,10 @@
 <meta name="apple-mobile-web-app-title" content="ISC SKKU">
 
 <!-- 첫 화면에 꼭 필요한 글꼴과 사진을 먼저 받습니다 (모두 이 홈페이지 안의 파일입니다) -->
-<link rel="preload" as="font" type="font/woff2" href="assets/2027/fonts/core.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/2027/p-worship.jpg" media="(min-width:900px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/2027/p-worship-m.jpg" media="(max-width:899px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/2027/site.css?v=20261229">
-<script src="assets/2027/site.js?v=20261229" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="assets/site/fonts/core.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/site/p-worship.jpg?v=20261229c" fetchpriority="high">
+<link rel="stylesheet" href="assets/site/site.css?v=20261229c">
+<script src="assets/site/site.js?v=20261229c" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,9 +71,12 @@
 
 <a class="skip" href="#main">본문 바로가기</a>
 
+<!-- ═══ 메뉴바: 로고, 메뉴 다섯 칸, 언어, 새가족 등록이 한 막대 안에 있습니다 ═══ -->
 <header class="hd at-top" id="hd">
-  <div class="hd-l">
+  <div class="bar">
     <a class="brand" href="./"><img src="assets/logo1.png" alt="ISC SKKU Seoul 홈" width="245" height="120"><span aria-hidden="true"><b>ISC SKKU Seoul</b><span data-i18n="brand.sub">성균관대 유학생교회</span></span></a>
+    <div class="mega" aria-hidden="true"></div>
+    <p class="mega-l" aria-hidden="true"><b><span data-i18n="w1.t">주일예배</span></b><span data-i18n="now.every">매주 일요일 오후&nbsp;3:00</span><br><span data-i18n="place">서울 종로구 명륜길 22, 2층</span></p>
     <nav class="gnb" id="gnb" aria-label="주 메뉴">
       <ul class="gnb-list">
         <li class="gnb-item" data-sec="about"><a class="gnb-top" href="about.html" data-i18n="nav.about">교회 소개</a>
@@ -89,17 +91,16 @@
           <ul class="gnb-sub"><li><a href="visit.html#map" data-i18n="sub.map">찾아오시는 길</a></li><li><a href="visit.html#contact" data-i18n="sub.contact">연락처</a></li><li><a href="visit.html#offering" data-i18n="sub.offering">온라인 헌금</a></li></ul></li>
       </ul>
     </nav>
+    <div class="util">
+      <div class="lang" role="group" aria-label="Language / 语言 / 언어"><button type="button" data-lang="ko" lang="ko" aria-label="한국어"><span class="lg">한국어</span><span class="sh">한</span></button><button type="button" data-lang="zh" lang="zh-CN" aria-label="中文"><span class="lg">中文</span><span class="sh">中</span></button><button type="button" data-lang="en" lang="en" aria-label="EN"><span class="lg">EN</span><span class="sh">EN</span></button></div>
+      <!-- ▶ 새가족 등록 구글 폼 주소 -->
+      <a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="nav.register">새가족 등록</a>
+      <a class="mbtn" id="mbtn" href="#ft" role="button" aria-label="메뉴" data-i18n-label="menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></a>
+    </div>
   </div>
-  <div class="hd-r">
-    <div class="lang" role="group" aria-label="Language / 语言 / 언어"><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">EN</button></div>
-    <!-- ▶ 새가족 등록 구글 폼 주소 -->
-    <a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="nav.register">새가족 등록</a>
-    <a class="mbtn" id="mbtn" href="#ft" role="button" aria-label="메뉴" data-i18n-label="menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></a>
-  </div>
-  <div class="mega-bg" aria-hidden="true"></div>
 </header>
 <script>
-/* 맨 위에서는 빛줄기가 화면 끝까지 닿도록 머리글 바탕을 비우고, 조금이라도 내리면 흰 머리글로 */
+/* 맨 위에서는 테두리가 있는 막대로, 조금이라도 내리면 화면 위에 붙은 메뉴바로 */
 (function(){var h=document.getElementById('hd'),b=document.body;function f(){if(b.classList.contains('lock'))return;h.classList.toggle('at-top',(window.pageYOffset||0)<9);}f();window.addEventListener('scroll',f,{passive:true});})();
 </script>
 
@@ -117,33 +118,35 @@
 
 <main id="main" tabindex="-1">
 
-<!-- ═══ 머리: 홈과 같은 빛줄기, 이 페이지의 사진 ═══ -->
-<div class="sub" style="--Bp:16vw">
-  <div class="beam" aria-hidden="true"><picture class="sun"><source media="(max-width:899px)" srcset="assets/2027/sun-m.jpg"><img src="assets/2027/sun.jpg" alt="" width="540" height="860"></picture><picture class="sea"><source media="(max-width:899px)" srcset="assets/2027/sea-m.jpg"><img src="assets/2027/sea.jpg" alt="" width="600" height="1128"></picture></div>
-  <div class="band" aria-hidden="true"><picture><source media="(max-width:899px)" srcset="assets/2027/p-worship-m.jpg"><img src="assets/2027/p-worship.jpg" alt="" width="2400" height="385" fetchpriority="high"></picture></div>
-  <div class="ht"><h1 data-i18n="nav.worship">예배 안내</h1><p class="lead" data-i18n="worship.sub">현장 예배와 Zoom 온라인 예배를 함께 드립니다. 처음 오시는 분도 언제든지 환영합니다.</p></div>
-  <nav class="toc" aria-label="이 페이지의 차례"><ul><li><a href="#times" data-i18n="sub.times">예배와 모임</a></li><li><a href="#online" data-i18n="sub.online">온라인 예배</a></li><li><a href="#first" data-i18n="sub.first">처음 오신 분</a></li></ul></nav>
+<!-- ═══ 머리: 제목, 이 페이지의 사진, 차례 ═══
+     ▶ 사진을 바꾸려면 assets/site 폴더의 p-worship.jpg (가로 1280, 세로 540) 를 같은 이름으로 덮어쓰시면 됩니다. -->
+<div class="sub">
+  <div class="sub-in">
+    <div><h1 data-i18n="nav.worship">예배 안내</h1><p class="lead" data-i18n="worship.sub">현장 예배와 Zoom 온라인 예배를 함께 드립니다. 처음 오시는 분도 언제든지 환영합니다.</p></div>
+    <div class="ph" aria-hidden="true"><img src="assets/site/p-worship.jpg?v=20261229c" alt="" width="1280" height="540" fetchpriority="high"></div>
+  </div>
+  <nav class="tabs" aria-label="이 페이지의 차례"><ul><li><a href="#times" data-i18n="sub.times">예배와 모임</a></li><li><a href="#online" data-i18n="sub.online">온라인 예배</a></li><li><a href="#first" data-i18n="sub.first">처음 오신 분</a></li></ul></nav>
 </div>
 
 <section class="sec" id="times">
-  <div class="sec-hd"><h2 data-i18n="worship.title">예배와 모임</h2><div class="side"></div></div>
-  <div class="ttw"><dl class="tt"><div><dt data-i18n="day.sun">주일</dt><dd><span class="t" data-i18n="w1.at">오후 3:00</span><span class="n" data-i18n="w1.t">주일예배</span><span class="d" data-i18n="w1.d">말씀 선포, 찬양, 기도, 나눔. 예배 후 셀 모임과 격주 애찬 교제가 이어집니다.</span></dd><dd><span class="t" data-i18n="w1.at">오후 3:00</span><span class="n" data-i18n="w5.t">주일학교</span><span class="d" data-i18n="w5.d">부모님이 예배드리는 동안 자녀들이 하나님의 말씀을 배우며 믿음 안에서 자라는 시간입니다.</span></dd><dd><span class="t" data-i18n="w3.at">예배 후</span><span class="n" data-i18n="w3.t">셀 모임</span><span class="d" data-i18n="w3.d">말씀을 나누고 서로의 삶을 위해 기도하는 소그룹 모임입니다.</span></dd></div><div><dt data-i18n="day.wed">수요일</dt><dd><span class="t" data-i18n="w2.at">저녁 6:00~9:00</span><span class="n" data-i18n="w2.t">교두보 기도회 (BPM)</span><span class="d" data-i18n="w2.d">교회 부흥과 영적 각성을 위한 집중 기도의 시간입니다.</span><span class=note data-bpm=rest hidden></span></dd></div><div><dt data-i18n="day.week">평일</dt><dd><span class="t" data-i18n="w4.at">상시 개방</span><span class="n" data-i18n="w4.t">샬롬 라운지</span><span class="d" data-i18n="w4.d">학습 공간과 커피·차가 준비된 유학생들의 <span class="nw">영적·학업적</span> 쉼터입니다.</span></dd></div></dl></div>
+  <div class="sec-hd"><div><h2 data-i18n="worship.title">예배와 모임</h2></div></div>
+  <div class="ttw"><dl class="tt"><div><dt data-i18n="day.sun">주일</dt><dd><span class="n" data-i18n="w1.t">주일예배</span><span class="t" data-i18n="w1.at">오후 3:00</span><span class="d" data-i18n="w1.d">말씀 선포, 찬양, 기도, 나눔. 예배 후 셀 모임과 격주 애찬 교제가 이어집니다.</span></dd><dd><span class="n" data-i18n="w5.t">주일학교</span><span class="t" data-i18n="w1.at">오후 3:00</span><span class="d" data-i18n="w5.d">부모님이 예배드리는 동안 자녀들이 하나님의 말씀을 배우며 믿음 안에서 자라는 시간입니다.</span></dd><dd><span class="n" data-i18n="w3.t">셀 모임</span><span class="t" data-i18n="w3.at">예배 후</span><span class="d" data-i18n="w3.d">말씀을 나누고 서로의 삶을 위해 기도하는 소그룹 모임입니다.</span></dd></div><div><dt data-i18n="day.wed">수요일</dt><dd><span class="n" data-i18n="w2.t">교두보 기도회 (BPM)</span><span class="t" data-i18n="w2.at">저녁 6:00~9:00</span><span class="d" data-i18n="w2.d">교회 부흥과 영적 각성을 위한 집중 기도의 시간입니다.</span><span class=note data-bpm=rest hidden></span></dd></div><div><dt data-i18n="day.week">평일</dt><dd><span class="n" data-i18n="w4.t">샬롬 라운지</span><span class="t" data-i18n="w4.at">상시 개방</span><span class="d" data-i18n="w4.d">학습 공간과 커피·차가 준비된 유학생들의 <span class="nw">영적·학업적</span> 쉼터입니다.</span></dd></div></dl></div>
 </section>
 
 <section class="sec tone" id="online">
-  <div class="sec-hd"><h2 data-i18n="yt.title">온라인 예배</h2><div class="side"></div></div>
-  <div class="two">
-    <div class="a"><div class="bleed-l"><div class="video" data-yt="https://www.youtube.com/embed/videoseries?list=UUPAt51Ow-tQ5jloTl4kBlOg"><a class="yt-fallback" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube @iscskku2020</a><noscript><iframe src="https://www.youtube.com/embed/videoseries?list=UUPAt51Ow-tQ5jloTl4kBlOg" title="ISC SKKU Seoul YouTube" loading="lazy" allowfullscreen></iframe></noscript></div></div></div>
-    <div class="b"><p class="txt" data-i18n="yt.sub">주일예배 실황과 설교 영상은 유튜브 채널에서 보실 수 있습니다. 새 영상을 올리면 이 자리에 자동으로 나타납니다.</p><p class="links"><a class="btn" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener" data-i18n="yt.go">유튜브 채널로 가기</a></p></div>
+  <div class="sec-hd"><div><h2 data-i18n="yt.title">온라인 예배</h2></div></div>
+  <div class="two mid">
+    <div><div class="video" data-yt="https://www.youtube.com/embed/videoseries?list=UUPAt51Ow-tQ5jloTl4kBlOg"><a class="yt-fallback" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube @iscskku2020</a><noscript><iframe src="https://www.youtube.com/embed/videoseries?list=UUPAt51Ow-tQ5jloTl4kBlOg" title="ISC SKKU Seoul YouTube" loading="lazy" allowfullscreen></iframe></noscript></div></div>
+    <div><p class="txt" data-i18n="yt.sub">주일예배 실황과 설교 영상은 유튜브 채널에서 보실 수 있습니다. 새 영상을 올리면 이 자리에 자동으로 나타납니다.</p><p class="cta"><a class="btn" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener" data-i18n="yt.go">유튜브 채널로 가기</a></p></div>
   </div>
 </section>
 
 <section class="sec" id="first">
-  <div class="sec-hd"><h2 data-i18n="first.title">처음 오셨나요?</h2><div class="side"><span data-i18n="first.sub">교회가 처음이셔도, 한국어가 서툴러도 괜찮습니다. 오시는 순간부터 저희가 함께하겠습니다.</span></div></div>
+  <div class="sec-hd"><div><h2 data-i18n="first.title">처음 오셨나요?</h2><p class="sd" data-i18n="first.sub">교회가 처음이셔도, 한국어가 서툴러도 괜찮습니다. 오시는 순간부터 저희가 함께하겠습니다.</p></div></div>
   <div class="two">
-    <div class="a"><ol class="steps"><li><span class="t" data-i18n="s1.at">오후 2:50</span><div><h3 data-i18n="s1.t">도착</h3><p data-i18n="s1.d">주일 오후 2시 50분까지 오시면 넉넉합니다. 명륜길 22 건물 2층으로 올라오세요.</p></div></li><li><span class="t" data-i18n="s2.at">입구에서</span><div><h3 data-i18n="s2.t">환영</h3><p data-i18n="s2.d">입구에서 맞아 드립니다. “처음 왔어요”라고 말씀해 주시면 자리까지 안내해 드립니다.</p></div></li><li><span class="t" data-i18n="s3.at">오후 3:00</span><div><h3 data-i18n="s3.t">예배</h3><p data-i18n="s3.d">오후 3시에 시작해 약 한 시간입니다. 찬양과 말씀을 한국어와 중국어로 함께 나눕니다.</p></div></li><li><span class="t" data-i18n="s4.at">예배 후</span><div><h3 data-i18n="s4.t">교제</h3><p data-i18n="s4.d">예배 후 셀 모임과 다과가 있습니다. 부담되시면 먼저 돌아가셔도 괜찮습니다.</p></div></li></ol>
+    <div><ol class="steps"><li><span class="t" data-i18n="s1.at">오후 2:50</span><div><h3 data-i18n="s1.t">도착</h3><p data-i18n="s1.d">주일 오후 2시 50분까지 오시면 넉넉합니다. 명륜길 22 건물 2층으로 올라오세요.</p></div></li><li><span class="t" data-i18n="s2.at">입구에서</span><div><h3 data-i18n="s2.t">환영</h3><p data-i18n="s2.d">입구에서 맞아 드립니다. “처음 왔어요”라고 말씀해 주시면 자리까지 안내해 드립니다.</p></div></li><li><span class="t" data-i18n="s3.at">오후 3:00</span><div><h3 data-i18n="s3.t">예배</h3><p data-i18n="s3.d">오후 3시에 시작해 약 한 시간입니다. 찬양과 말씀을 한국어와 중국어로 함께 나눕니다.</p></div></li><li><span class="t" data-i18n="s4.at">예배 후</span><div><h3 data-i18n="s4.t">교제</h3><p data-i18n="s4.d">예배 후 셀 모임과 다과가 있습니다. 부담되시면 먼저 돌아가셔도 괜찮습니다.</p></div></li></ol>
       <p class="cta"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSemEMyyCe5RWVgskzFCWCxmG2h9F5PjEDzOOx1raUHlOfolew/viewform?usp=publish-editor" target="_blank" rel="noopener" data-i18n="first.cta1">새가족 등록하기</a><a class="btn line" href="visit.html#map" data-i18n="first.cta2">오시는 길 보기</a></p></div>
-    <div class="b"><h3 class="faq-h" data-i18n="faq.title">자주 묻는 질문</h3><div class="faq"><details><summary data-i18n="q1">교회가 처음인데 괜찮을까요?</summary><div class="ans" data-i18n="a1">물론입니다. 저희 교회에 오시는 유학생 대부분이 교회가 처음이었습니다. 아무것도 모르셔도 괜찮으니 편한 마음으로 오세요.</div></details><details><summary data-i18n="q2">무엇을 입고 가야 하나요?</summary><div class="ans" data-i18n="a2">평소 편한 옷차림이면 충분합니다. 정장을 갖춰 입으실 필요는 전혀 없습니다.</div></details><details><summary data-i18n="q3">한국어를 잘 못하는데 괜찮을까요?</summary><div class="ans" data-i18n="a3">예배는 한국어와 중국어로 함께 드립니다. 중국어로 도와드릴 분들이 늘 함께 있으니 걱정하지 않으셔도 됩니다.</div></details><details><summary data-i18n="q4">헌금을 꼭 해야 하나요?</summary><div class="ans" data-i18n="a4">아닙니다. 헌금은 각자의 마음으로 드리는 것이며, 처음 오신 분께는 전혀 부담을 드리지 않습니다.</div></details><details><summary data-i18n="q5">혼자 가도 괜찮을까요?</summary><div class="ans" data-i18n="a5">대부분 혼자 오십니다. 오시면 자연스럽게 인사를 나누고 함께 앉으실 수 있도록 도와드립니다.</div></details><details><summary data-i18n="q6">꼭 등록해야 하나요?</summary><div class="ans" data-i18n="a6">아닙니다. 여러 번 예배에 참석해 보시고, 마음이 편해지셨을 때 결정하시면 됩니다.</div></details></div></div>
+    <div><h3 class="faq-h" data-i18n="faq.title">자주 묻는 질문</h3><div class="faq"><details><summary data-i18n="q1">교회가 처음인데 괜찮을까요?</summary><div class="ans" data-i18n="a1">물론입니다. 저희 교회에 오시는 유학생 대부분이 교회가 처음이었습니다. 아무것도 모르셔도 괜찮으니 편한 마음으로 오세요.</div></details><details><summary data-i18n="q2">무엇을 입고 가야 하나요?</summary><div class="ans" data-i18n="a2">평소 편한 옷차림이면 충분합니다. 정장을 갖춰 입으실 필요는 전혀 없습니다.</div></details><details><summary data-i18n="q3">한국어를 잘 못하는데 괜찮을까요?</summary><div class="ans" data-i18n="a3">예배는 한국어와 중국어로 함께 드립니다. 중국어로 도와드릴 분들이 늘 함께 있으니 걱정하지 않으셔도 됩니다.</div></details><details><summary data-i18n="q4">헌금을 꼭 해야 하나요?</summary><div class="ans" data-i18n="a4">아닙니다. 헌금은 각자의 마음으로 드리는 것이며, 처음 오신 분께는 전혀 부담을 드리지 않습니다.</div></details><details><summary data-i18n="q5">혼자 가도 괜찮을까요?</summary><div class="ans" data-i18n="a5">대부분 혼자 오십니다. 오시면 자연스럽게 인사를 나누고 함께 앉으실 수 있도록 도와드립니다.</div></details><details><summary data-i18n="q6">꼭 등록해야 하나요?</summary><div class="ans" data-i18n="a6">아닙니다. 여러 번 예배에 참석해 보시고, 마음이 편해지셨을 때 결정하시면 됩니다.</div></details></div></div>
   </div>
 </section>
 
@@ -151,19 +154,19 @@
 
 <footer class="ft" id="ft">
   <div class="ft-in">
-    <div class="ft-b"><img src="assets/logo-white.png" alt="" width="245" height="120" loading="lazy"><p><b>ISC SKKU Seoul</b><span data-i18n="foot.since">성균관대 유학생교회 · Since 2020</span></p></div>
+    <div class="ft-b"><img src="assets/logo1.png" alt="" width="245" height="120" loading="lazy"><p><b>ISC SKKU Seoul</b><span data-i18n="foot.since">성균관대 유학생교회 · Since 2020</span></p></div>
     <dl class="ft-i">
       <div><dt data-i18n="dl.service">주일예배</dt><dd data-i18n="now.every">매주 일요일 오후&nbsp;3:00</dd></div>
       <div><dt data-i18n="foot.prayer">기도회</dt><dd><span data-i18n="foot.prayerVal">수요일 저녁 6:00</span> <span class="soft" data-bpm="short" hidden></span></dd></div>
       <div><dt data-i18n="visit.addr">주소</dt><dd data-i18n="place">서울 종로구 명륜길 22, 2층</dd></div>
       <div><dt data-i18n="visit.email">이메일</dt><dd><a href="mailto:iscskku.seoul@gmail.com">iscskku.seoul@gmail.com</a></dd></div>
     </dl>
-    <div class="ft-n">
+    <div class="ft-m">
       <ul><li><a href="about.html" data-i18n="nav.about">교회 소개</a></li><li><a href="worship.html" data-i18n="nav.worship">예배 안내</a></li><li><a href="ministry.html" data-i18n="nav.ministry">사역</a></li><li><a href="news.html" data-i18n="nav.news">교회 소식</a></li><li><a href="visit.html" data-i18n="nav.visit">오시는 길</a></li></ul>
       <!-- ▶ 연관 채널 표시: 네이버 검색이 이 사이트와 유튜브·네이버 지도를 같은 교회로 알아보게 합니다 -->
-      <div class="ft-c"><ul itemscope itemtype="https://schema.org/Organization"><li hidden><meta itemprop="name" content="ISC SKKU Seoul"><link itemprop="url" href="https://iscskku.co.kr/"></li><li><a itemprop="sameAs" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube</a></li><li><a itemprop="sameAs" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span data-i18n="map.naver">네이버 지도</span></a></li></ul>
-      <span>© 2020 ISC SKKU Seoul</span></div>
+      <ul itemscope itemtype="https://schema.org/Organization"><li hidden><meta itemprop="name" content="ISC SKKU Seoul"><link itemprop="url" href="https://iscskku.co.kr/"></li><li><a itemprop="sameAs" href="https://www.youtube.com/@iscskku2020" target="_blank" rel="noopener">YouTube</a></li><li><a itemprop="sameAs" href="https://map.naver.com/p/entry/place/1585778785" target="_blank" rel="noopener"><span data-i18n="map.naver">네이버 지도</span></a></li></ul>
     </div>
+    <p class="ft-n">© 2020 ISC SKKU Seoul</p>
   </div>
 </footer>
 
