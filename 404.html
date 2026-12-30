@@ -13,9 +13,10 @@
 <link rel="shortcut icon" href="https://iscskku.co.kr/favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="https://iscskku.co.kr/assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://iscskku.co.kr/assets/favicon.png">
-<link rel="preload" as="font" type="font/woff2" href="/assets/web/fonts/core.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/web/site.css?v=20261230a">
-<script src="/assets/web/site.js?v=20261230a" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="/assets/main/fonts/core.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/main/fonts/page.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main/site.css?v=20261230b">
+<script src="/assets/main/site.js?v=20261230b" defer></script>
 </head>
 
 <body data-page="nf">
@@ -33,7 +34,7 @@
         <li class="gnb-item" data-sec="about"><a class="gnb-top" href="/about.html" data-i18n="nav.about">교회 소개</a>
           <ul class="gnb-sub"><li><a href="/about.html#intro" data-i18n="sub.intro">공동체 소개</a></li><li><a href="/about.html#vision" data-i18n="sub.vision">비전</a></li><li><a href="/about.html#team" data-i18n="sub.team">섬기는 사람들</a></li></ul></li>
         <li class="gnb-item" data-sec="worship"><a class="gnb-top" href="/worship.html" data-i18n="nav.worship">예배 안내</a>
-          <ul class="gnb-sub"><li><a href="/worship.html#times" data-i18n="sub.times">예배와 모임</a></li><li><a href="/worship.html#online" data-i18n="sub.online">온라인 예배</a></li><li><a href="/worship.html#first" data-i18n="sub.first">처음 오신 분</a></li></ul></li>
+          <ul class="gnb-sub"><li><a href="/worship.html#times" data-i18n="sub.times">예배와 모임</a></li><li><a href="/worship.html#order" data-i18n="sub.order">예배 순서</a></li><li><a href="/worship.html#online" data-i18n="sub.online">온라인 예배</a></li><li><a href="/worship.html#first" data-i18n="sub.first">처음 오신 분</a></li></ul></li>
         <li class="gnb-item" data-sec="ministry"><a class="gnb-top" href="/ministry.html" data-i18n="nav.ministry">사역</a>
           <ul class="gnb-sub"><li><a href="/ministry.html#ministries" data-i18n="sub.ministries">주요 사역</a></li><li><a href="/ministry.html#gallery" data-i18n="sub.gallery">함께한 순간들</a></li></ul></li>
         <li class="gnb-item" data-sec="news"><a class="gnb-top" href="/news.html" data-i18n="nav.news">교회 소식</a>
@@ -51,14 +52,14 @@
   </div>
 </header>
 <script>
-/* 맨 위에서는 테두리가 있는 막대로, 조금이라도 내리면 화면 위에 붙은 메뉴바로 */
+/* 맨 위에서는 넉넉한 막대로, 조금이라도 내리면 작아져서 따라오는 메뉴바로 */
 (function(){var h=document.getElementById('hd'),b=document.body;function f(){if(b.classList.contains('lock'))return;h.classList.toggle('at-top',(window.pageYOffset||0)<9);}f();window.addEventListener('scroll',f,{passive:true});})();
 </script>
 
 <nav class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
   <ul class="dr-list">
     <li data-sec="about"><a href="/about.html" data-i18n="nav.about">교회 소개</a><div class="dr-sub"><a href="/about.html#intro" data-i18n="sub.intro">공동체 소개</a><a href="/about.html#vision" data-i18n="sub.vision">비전</a><a href="/about.html#team" data-i18n="sub.team">섬기는 사람들</a></div></li>
-    <li data-sec="worship"><a href="/worship.html" data-i18n="nav.worship">예배 안내</a><div class="dr-sub"><a href="/worship.html#times" data-i18n="sub.times">예배와 모임</a><a href="/worship.html#online" data-i18n="sub.online">온라인 예배</a><a href="/worship.html#first" data-i18n="sub.first">처음 오신 분</a></div></li>
+    <li data-sec="worship"><a href="/worship.html" data-i18n="nav.worship">예배 안내</a><div class="dr-sub"><a href="/worship.html#times" data-i18n="sub.times">예배와 모임</a><a href="/worship.html#order" data-i18n="sub.order">예배 순서</a><a href="/worship.html#online" data-i18n="sub.online">온라인 예배</a><a href="/worship.html#first" data-i18n="sub.first">처음 오신 분</a></div></li>
     <li data-sec="ministry"><a href="/ministry.html" data-i18n="nav.ministry">사역</a><div class="dr-sub"><a href="/ministry.html#ministries" data-i18n="sub.ministries">주요 사역</a><a href="/ministry.html#gallery" data-i18n="sub.gallery">함께한 순간들</a></div></li>
     <li data-sec="news"><a href="/news.html" data-i18n="nav.news">교회 소식</a><div class="dr-sub"><a href="/news.html#news" data-i18n="sub.thisweek">이번 주 소식</a><a href="/news.html#bulletin" data-i18n="sub.bulletin">주보</a><a href="/news.html#archive" data-i18n="sub.archive">지난 소식과 주보</a></div></li>
     <li data-sec="visit"><a href="/visit.html" data-i18n="nav.visit">오시는 길</a><div class="dr-sub"><a href="/visit.html#map" data-i18n="sub.map">찾아오시는 길</a><a href="/visit.html#contact" data-i18n="sub.contact">연락처</a><a href="/visit.html#offering" data-i18n="sub.offering">온라인 헌금</a></div></li>
@@ -72,7 +73,7 @@
 <div class="sub">
   <div class="sub-in">
     <div class="hdg"><h1 data-i18n="nf.title">페이지를 찾을 수 없습니다</h1><p class="lead" data-i18n="nf.msg">주소가 바뀌었거나 잘못 입력되었을 수 있습니다.</p><p class="cta"><a class="btn" href="/" data-i18n="nf.home">홈으로 가기</a></p></div>
-    <div class="ph" aria-hidden="true"><img src="/assets/web/p-ministry.jpg?v=20261230a" alt="" width="1280" height="540"></div>
+    <div class="ph" aria-hidden="true"><img src="/assets/main/p-ministry.jpg?v=20261230b" alt="" width="1280" height="540"></div>
     <nav class="tabs to" aria-label="바로가기"><ul><li><a href="/about.html" data-i18n="nav.about">교회 소개</a></li><li><a href="/worship.html" data-i18n="nav.worship">예배 안내</a></li><li><a href="/ministry.html" data-i18n="nav.ministry">사역</a></li><li><a href="/news.html" data-i18n="nav.news">교회 소식</a></li><li><a href="/visit.html" data-i18n="nav.visit">오시는 길</a></li></ul></nav>
   </div>
 </div>
